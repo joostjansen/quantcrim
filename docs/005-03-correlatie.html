@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -75,18 +75,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./005-02-Chi2.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5ab6d3a42f965672fa09f0ec9e60cd37.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-4d5af44521e8d2ac69805030d7e05dc7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-5ab6d3a42f965672fa09f0ec9e60cd37.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-60f962c18dd32407f99fb6eb9d52e43a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d92c9bf67a84c9bc317542cc519626ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-60f962c18dd32407f99fb6eb9d52e43a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -147,7 +148,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -170,6 +171,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -199,13 +201,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -299,6 +307,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -313,13 +322,13 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./005-01-Bayesfactor.html">Bayes, Chi2 en correlatie</a></li><li class="breadcrumb-item"><a href="./005-03-correlatie.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Correlatie</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./005-01-Bayesfactor.html">Bayes, Chi2 en correlatie</a></li><li class="breadcrumb-item"><a href="./005-03-correlatie.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Correlatie</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -330,14 +339,14 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">quantcrim</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/joostjansen/quantcrim" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <a href="./quantcrim.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
     </div>
       </div>
@@ -356,13 +365,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Voorbereiding</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Voorbereiding</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./001-01-installatie.html" class="sidebar-item-text sidebar-link">
@@ -379,13 +385,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Data beschrijven</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Data beschrijven</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./002-01-data.html" class="sidebar-item-text sidebar-link">
@@ -414,13 +417,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Steekproeven en betrouwbaarheidsinterval</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Steekproeven en betrouwbaarheidsinterval</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./003-01-steekproeven.html" class="sidebar-item-text sidebar-link">
@@ -437,13 +437,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Hypotheses toetsen</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Hypotheses toetsen</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./004-01-onafhankelijkegroepen.html" class="sidebar-item-text sidebar-link">
@@ -466,13 +463,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Bayes, Chi2 en correlatie</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Bayes, Chi2 en correlatie</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./005-01-Bayesfactor.html" class="sidebar-item-text sidebar-link">
@@ -495,13 +489,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Colleges en practica</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Colleges en practica</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./009-01-colleges.html" class="sidebar-item-text sidebar-link">
@@ -518,13 +509,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./formuleblad.html" class="sidebar-item-text sidebar-link">
@@ -534,7 +522,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Rfuncties.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Rfuncties</span></span></a>
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">R functies</span></span></a>
   </div>
 </li>
       </ul>
@@ -547,7 +535,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -567,10 +555,10 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.com/joostjansen/quantcrim/blob/main/005-03-correlatie.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joostjansen/quantcrim/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./005-01-Bayesfactor.html">Bayes, Chi2 en correlatie</a></li><li class="breadcrumb-item"><a href="./005-03-correlatie.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Correlatie</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./005-01-Bayesfactor.html">Bayes, Chi2 en correlatie</a></li><li class="breadcrumb-item"><a href="./005-03-correlatie.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Correlatie</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Correlatie</span></h1>
 </div>
@@ -589,15 +577,15 @@ window.Quarto = {
 </header>
 
 
-<p>We hebben al aardig wat verschillende relaties (kwali vs.&nbsp;kwali, kwali vs.&nbsp;kwanti) en toetsen (bhi’s, Bayes factor, t-toetsen, Chi<sup>2</sup>) behandeld. Wat nog mist in ons rijtje, is hoe we een relatie tussen twee kwantitatieve variabelen kunnen onderzoeken. Dit doen we middels een <strong>correlatie</strong>.</p>
-<p>Correlaties zullen jullie niet onbekend klinken. In het dagelijks leven komen we vaak correlaties tegen in het nieuws of op de socials, waar de term meer algemeen wordt gebruikt om relaties tussen bepaalde dingen aan te duiden. Er zijn zelfs <a href="https://tylervigen.com/spurious-correlations">websites</a> waar schijncorrelaties worden bijgehouden: correlaties die statistisch sterk zijn maar geen inhoudelijke betekenis hebben.</p>
-<p>In de criminologie zijn we ook geïnteresseerd in correlaties. Bijvoorbeeld tussen leeftijd en hoeveel criminaliteit men pleegt (de age-crime curve) of tussen hoe vaak men op stap gaat en hoeveel er gedronken wordt.</p>
-<p>We behandelen een correlatie hier dus in engere zin: als de sterkte van een verband tussen <strong>twee kwantitatieve variabelen</strong>. We gaan in op de volgende aspecten rondom een correlatie: hoe je deze berekent, statistische significantie en Bayes factor, een betrouwbaarheidsinterval, de assumpties en waar je op moet letten bij de interpretatie. Belangrijk om te onthouden is dat een correlatie een populatieparameter is, net als andere populatieparameters die we hebben behandeld (proportie, gemiddelde, verschil in gemiddeldes, etc.). We willen dus schatten hoe sterk een verband tussen twee zaken is binnen een populatie.</p>
-<p>We richtingen ons hier op de <strong>Pearson</strong> <strong>correlatie</strong>, die we aanduiden met de letter <span class="math inline">\(r\)</span> .<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Er bestaat ook nog de Spearman correlatie <span class="math inline">\(\rho\)</span> die gebruiken als minstens één van de twee variabelen een ordinaal meetniveau heeft, maar die laten we buiten beschouwing.</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Footnote Pearson</p></div></div><section id="pils-en-paffen" class="level2 page-columns page-full" data-number="15.1">
+<p>We hebben al aardig wat verschillende relaties (kwali x kwali, kwali x kwanti) en toetsen (bhi’s, Bayes factor, t-toetsen, <span class="math inline">\(\chi^2\)</span>) behandeld. Wat nog mist in ons rijtje, is hoe we een relatie tussen twee kwantitatieve variabelen kunnen onderzoeken. Dit doen we middels een <strong>correlatie</strong>.</p>
+<p>Correlaties zullen jullie niet onbekend klinken. In het dagelijks leven komen we vaak correlaties tegen in het nieuws of op de socials, waar de term meer algemeen wordt gebruikt om relaties tussen bepaalde dingen aan te duiden. Er zijn zelfs <a href="https://tylervigen.com/spurious-correlations">websites</a> waar schijncorrelaties worden bijgehouden: correlaties die statistisch sterk lijken, maar waaraan we geen inhoudelijke betekenis kunnen geven.</p>
+<p>In de criminologie zijn we ook geïnteresseerd in correlaties. Bijvoorbeeld tussen leeftijd en hoeveel criminaliteit men pleegt (vgl. de age-crime curve<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>) of tussen hoe vaak men op stap gaat en hoeveel er gedronken wordt.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Al hebben we hier meteen een niet-lineair verband te pakken.</p></div></div><p>We behandelen een correlatie hier dus in engere zin: als de sterkte van een verband tussen <strong>twee kwantitatieve variabelen</strong>. We gaan in op de volgende aspecten rondom een correlatie: hoe je deze berekent, statistische significantie en Bayes factor, een betrouwbaarheidsinterval, de assumpties en waar je op moet letten bij de interpretatie. Belangrijk om te onthouden is dat een correlatie een populatieparameter is, net als andere populatieparameters die we hebben behandeld (proportie, gemiddelde, verschil in gemiddeldes, etc.). We willen dus schatten hoe sterk een verband tussen twee zaken is binnen een populatie.</p>
+<p>We richtingen ons hier op de <strong>Pearson</strong> <strong>correlatie</strong>, die we aanduiden met de letter <span class="math inline">\(r\)</span> .<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Er bestaat ook nog de Spearman correlatie <span class="math inline">\(\rho\)</span> die gebruiken als minstens één van de twee variabelen een ordinaal meetniveau heeft, maar die laten we buiten beschouwing.</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Footnote Pearson</p></div></div><section id="pils-en-paffen" class="level2 page-columns page-full" data-number="15.1">
 <h2 data-number="15.1" class="anchored" data-anchor-id="pils-en-paffen"><span class="header-section-number">15.1</span> Pils en paffen</h2>
-<p>Voor het voorbeeld grijpen we terug op wat we eerder behandeld hebben: <a href="./002-04-relatiesvariabelen.html#sec-nominaalordinaal#sec-kwantikwanti">de relatie</a> tussen het aantal genuttigde glazen alcohol en aantal sigaretten op een uitgaansdag.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> We kunnen verwachten dat uitgaanders die meer drinken ook meer zullen roken, omdat drinken de trek in een sigaret vergroot voor veel mensen. Toch zullen we dit tweezijdig toetsen, zoals uitgelegd bij <a href="./004-02-aspectenhypo.html">Aspecten van hypothesetoetsing</a>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;Dit voorbeeld heeft alleen betrekking op uitgaanders die zowel minstens één glas alcohol als één sigaret hebben geconsumeerd.</p></div><div id="fn3"><p><sup>3</sup>&nbsp;De belangrijkste reden is dat we een betrouwbaarheidsinterval met twee grenzen kunnen berekenen.</p></div></div><section id="hypothese-opstellen" class="level3" data-number="15.1.1">
+<p>Voor het voorbeeld grijpen we terug op wat we eerder behandeld hebben: <a href="./002-04-relatiesvariabelen.html#sec-nominaalordinaal#sec-kwantikwanti">de relatie</a> tussen het aantal genuttigde glazen alcohol en aantal sigaretten op een uitgaansdag.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> We kunnen verwachten dat uitgaanders die meer drinken ook meer zullen roken, omdat drinken de trek in een sigaret vergroot voor veel mensen. Toch zullen we dit tweezijdig toetsen, zoals uitgelegd bij <a href="./004-02-aspectenhypo.html">Aspecten van hypothesetoetsing</a>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Dit voorbeeld heeft alleen betrekking op uitgaanders die zowel minstens één glas alcohol als één sigaret hebben geconsumeerd.</p></div><div id="fn4"><p><sup>4</sup>&nbsp;De belangrijkste reden is dat we een betrouwbaarheidsinterval met twee grenzen kunnen berekenen.</p></div></div><section id="hypothese-opstellen" class="level3" data-number="15.1.1">
 <h3 data-number="15.1.1" class="anchored" data-anchor-id="hypothese-opstellen"><span class="header-section-number">15.1.1</span> Hypothese opstellen</h3>
 <p>We stellen weer de nulhypothese op. In dit geval gaat de originele verwachting uit van positieve correlatie tussen aantal glazen alcohol en aantal sigaretten. De nulhypothese formuleren we dan als volgt:</p>
 <p>H<sub>0</sub>: Er bestaat onder uitgaande jongeren geen of een negatieve correlatie tussen het aantal gedronken glazen alcohol en aantal gerookte sigaretten op een uitgaansdag.</p>
@@ -618,7 +606,8 @@ r \le 0
 <p>De stippen vertegenwoordigen een datapunt (een respondent) en geven aan hoe verschillende respondenten zowel op variabele x als y scoren. Dit toont al een centraal aspect van correlaties. Het draait namelijk om <strong>co-variantie</strong>: hoe x en y <em>gezamenlijk</em> variëren.</p>
 <p>Wanneer een hogere score op x doorgaans samenhangt met een hogere score op y, spreken we van een <em>positieve</em> correlatie (grafiek a). Wanneer een hogere score op x doorgaans samenhangt met een lagere score op y, spreken we van een <em>negatieve</em> correlatie (grafiek b). Als er geen duidelijk verband is tussen de scores op x en y, zeggen we dat er geen correlatie lijkt te zijn (grafiek c).</p>
 <p>Hoe dichter de punten bij elkaar liggen en één lijn vormen, hoe sterker de correlatie. De grootte van een correlatie <span class="math inline">\(r\)</span> kan variëren van -1 (perfecte negatieve relatie), tot 0 (geen relatie) tot en met +1 (perfecte positieve relatie).</p>
-<p>Er zijn ook andere typen relaties mogelijk zoals weergeven in grafiek d en e waarbij de relatie niet-lineair is. Hiervoor kun je wel een correlatie berekenen, maar die beschrijft het verband niet goed. Daarom zijn correlaties alleen geschikt voor <em>lineaire</em> verbanden en is het vaak verstandig de relaties ook visueel te checken.</p>
+<p>Belangrijk om in je achterhoofd te houden bij het interpreteren van correlaties, is dat het - net als bij gemiddeldes of andere parameters - we met een <strong>geaggregeerde</strong> <strong>maat</strong> te maken hebben. Dat betekent dat het ons informatie verschaft over het niveau van de groep en niet over individuen. Dus, als er sprake is van een positieve correlatie tussen x en y, dan kunnen we dat interpreteren als: “gemiddeld genomen geldt dat hoe meer van x, hoe meer van y”. Behalve als er sprake is van een perfecte correlatie zullen er namelijk ook veel observaties zijn waarvoor die betrekking tussen x en y anders uitpakt.</p>
+<p>Verder zijn er ook andere typen relaties mogelijk zoals weergeven in grafiek d en e waarbij de relatie niet-lineair is. Hiervoor kun je wel een correlatie berekenen, maar die beschrijft het verband niet goed. Daarom zijn correlaties alleen geschikt voor <em>lineaire</em> verbanden en is het vaak verstandig de relaties ook visueel te checken.</p>
 </section>
 <section id="berekenen-correlatie" class="level3 page-columns page-full" data-number="15.1.3">
 <h3 data-number="15.1.3" class="anchored" data-anchor-id="berekenen-correlatie"><span class="header-section-number">15.1.3</span> Berekenen correlatie</h3>
@@ -626,8 +615,8 @@ r \le 0
 <p><span class="math display">\[
 r = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{(n-1)\, s_x s_y}
 \]</span></p>
-<p>In principe hebben we alle elementen in deze formule al eerder behandeld: individuele waardes <span class="math inline">\(x_i\)</span> en <span class="math inline">\(y_i\)</span> , gemiddeldes <span class="math inline">\(\bar{x}\)</span> en <span class="math inline">\(\bar{y}\)</span> , aantal observaties <span class="math inline">\(n\)</span> , en standaarddeviaties <span class="math inline">\(s_x\)</span> en <span class="math inline">\(s_y\)</span> . De intuïtie van de correlatie, dat we geïnteresseerd zijn in de gezamenlijke variantie van x en y (co-variantie), komt tot uitdrukking in deze formule. We kijken namelijk naar de afwijkingen (cf.&nbsp;verschillen) van individuele observaties t.o.v. het gemiddelde: <span class="math inline">\((x_i - \bar{x})\)</span> en <span class="math inline">\((y_i - \bar{y})\)</span> , en vermenigvuldigen deze vervolgens met elkaar waardoor we de <em>gezamenlijke</em> afwijking krijgen. Als we de som <span class="math inline">\(\sum\)</span> nemen van deze al deze gezamenlijke afwijkingen, hebben we al bijna de officiële co-variantie te pakken.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;De formule van de co-variantie is: <span class="math inline">\(\frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})\)</span></p></div></div><p>Dit illustreren we verder aan de hand van een voorbeeld. We gaan de correlatie berekenen tussen aantal glazen alcohol <code>glazen_alcohol_uitgaansdag</code> en aantal sigaretten <code>sigaretten_uitgaansdag</code> voor voorbeelddata van vijf respondenten. We nemen aan de correlatie hiertussen 0,35 is, wat duidt op een zwak tot matig verband.</p>
+<p>In principe hebben we alle elementen in deze formule al eerder behandeld: individuele waardes <span class="math inline">\(x_i\)</span> en <span class="math inline">\(y_i\)</span> , gemiddeldes <span class="math inline">\(\bar{x}\)</span> en <span class="math inline">\(\bar{y}\)</span> , aantal observaties <span class="math inline">\(n\)</span> , en standaarddeviaties <span class="math inline">\(s_x\)</span> en <span class="math inline">\(s_y\)</span> . De intuïtie van de correlatie, dat we geïnteresseerd zijn in de gezamenlijke variantie van x en y (co-variantie), komt tot uitdrukking in deze formule. We kijken namelijk naar de afwijkingen (cf.&nbsp;verschillen) van individuele observaties t.o.v. het gemiddelde: <span class="math inline">\((x_i - \bar{x})\)</span> en <span class="math inline">\((y_i - \bar{y})\)</span> , en vermenigvuldigen deze vervolgens met elkaar waardoor we de <em>gezamenlijke</em> afwijking krijgen. Als we de som <span class="math inline">\(\sum\)</span> nemen van deze al deze gezamenlijke afwijkingen, hebben we al bijna de officiële co-variantie te pakken.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;De formule van de co-variantie is: <span class="math inline">\(\frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})\)</span></p></div></div><p>Dit illustreren we verder aan de hand van een voorbeeld. We gaan de correlatie berekenen tussen aantal glazen alcohol <code>glazen_alcohol_uitgaansdag</code> en aantal sigaretten <code>sigaretten_uitgaansdag</code> voor voorbeelddata van vijf respondenten. We nemen aan de correlatie hiertussen 0,35 is, wat duidt op een zwak tot matig verband.</p>
 <p><img src="afbeeldingen/correlatie_alcohol_sigaretten.png" class="img-fluid">De figuur hierboven toont hoe je voor respondenten hun bijdrage aan de correlatie berekent. Voor respondent 1 is de afwijking tot het gemiddelde <span class="math inline">\(\bar{x}\)</span> 4 glazen alcohol en tot het gemiddelde <span class="math inline">\(\bar{y}\)</span> 3 sigaretten. Dit vermenigvuldigen we met elkaar: <span class="math inline">\(-4*-3=12\)</span> . Dit doen we voor alle vijf respondenten. Zie de tabel hieronder voor de uitwerking.</p>
 <table class="caption-top table">
 <caption>Berekening van de correlatie voor voorbeelddata</caption>
@@ -741,8 +730,8 @@ sample estimates:
 0.07534972 </code></pre>
 </div>
 </div>
-<p>Je kunt onderaan de output zien wat de correlatie is: 0,075. Dit wijst erop dat het verband verwaarloosbaar is.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> De p-waarde is verder <span class="math inline">\(p=0,26\)</span>. Dit is hoger dan <span class="math inline">\(\alpha=0,05\)</span> en daarmee is het resultaat niet significant.</p>
-<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;Dit hadden we redelijkerwijs kunnen verwachten door wat we al bij de spreidingsdiagram observeerden.</p></div></div><p>We kunnen dit als volgt rapporteren. Er lijkt sprake te zijn van een positieve maar verwaarloosbare samenhang tussen het aantal gedronken glazen alcohol en aantal gerookte sigaretten op een uitgaansdag, die niet-significant is (<span class="math inline">\(r=0,075, p=0,26\)</span>). Gegeven de nulhypothese dat er geen of een negatieve correlatie is in de populatie, is dit resultaat dus vrij waarschijnlijk. We hebben dus geen aanleiding de nulhypothese te verwerpen.</p>
+<p>Je kunt onderaan de output zien wat de correlatie is: 0,075. Dit wijst erop dat het verband verwaarloosbaar is.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> De p-waarde is verder <span class="math inline">\(p=0,26\)</span>. Dit is hoger dan <span class="math inline">\(\alpha=0,05\)</span> en daarmee is het resultaat niet significant.</p>
+<div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;Dit hadden we redelijkerwijs kunnen verwachten door wat we al bij de spreidingsdiagram observeerden.</p></div></div><p>We kunnen dit als volgt rapporteren. Er lijkt sprake te zijn van een positieve maar verwaarloosbare samenhang tussen het aantal gedronken glazen alcohol en aantal gerookte sigaretten op een uitgaansdag, die niet-significant is (<span class="math inline">\(r=0,075, p=0,26\)</span>). Gegeven de nulhypothese dat er geen of een negatieve correlatie is in de populatie, is dit resultaat dus vrij waarschijnlijk. We hebben dus geen aanleiding de nulhypothese te verwerpen.</p>
 </section>
 <section id="betrouwbaarheidsinterval" class="level3" data-number="15.1.5">
 <h3 data-number="15.1.5" class="anchored" data-anchor-id="betrouwbaarheidsinterval"><span class="header-section-number">15.1.5</span> Betrouwbaarheidsinterval</h3>
@@ -772,22 +761,22 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
 </section>
 <section id="wat-weten-we-nu" class="level2" data-number="15.2">
 <h2 data-number="15.2" class="anchored" data-anchor-id="wat-weten-we-nu"><span class="header-section-number">15.2</span> Wat weten we nu?</h2>
-<p>We hebben via een aantal methodes onderzocht wat de mogelijke correlatie is tussen het aantal gedronken glazen alcohol op een uitgaansdag en het aantal gerookte sigaretten. De resultaten geven een beeld dat er geen duidelijke relatie is tussen deze twee dingen. Er zou <em>mogelijk</em> een zwak positief verband kunnen zijn (op basis van het bhi), maar de Bayes factor neigt licht naar het ondersteunen van de nulhypothese van geen verband. De conclusie is dus dat we nog niet zo goed weten, wat uiteraard ook een valide constatering is! Het is in ieder geval duidelijk dat meer alcohol drinken niet zomaar leidt tot meer roken.</p>
-<p>Deze laatste zin wijst op de rol van causaliteit. Je zul het vaker horen: correlatie betekent nog geen causatie (zie wederom de <a href="https://tylervigen.com/spurious-correlations">website</a> met schijncorrelaties). Ook al hadden we een sterke correlatie gevonden tussen alcohol en drinken, wil dat niet zeggen dat het een meteen het ander veroorzaakt. Er zijn meer geavanceerde wetenschappelijke designs nodig om causaliteit vast te stellen. Dit komt in het probleem over Causaliteit ook meer aan bod, alsmede de mogelijke valkuilen.</p>
+<p>We hebben via een aantal methodes onderzocht wat de mogelijke correlatie is tussen het aantal gedronken glazen alcohol op een uitgaansdag en het aantal gerookte sigaretten. De resultaten geven een beeld dat er geen duidelijke relatie is tussen deze twee dingen. Er zou <em>mogelijk</em> een zwak positief verband kunnen zijn (op basis van het bhi), maar de Bayes factor neigt licht naar het ondersteunen van de nulhypothese van geen verband. De conclusie is dus dat we nog niet zo goed weten, wat uiteraard ook een valide constatering is!</p>
+<p>Ook al waren we er wel relatief zeker van dat er een sterke correlatie was, dan konden we alsnog niet concluderen dat meer alcohol drinken leidt tot meer roken. Je zul het wel vaker voorbij hebben horen komen: correlatie betekent nog geen causatie (zie wederom de <a href="https://tylervigen.com/spurious-correlations">website</a> met schijncorrelaties). Er zijn meer geavanceerde wetenschappelijke designs nodig om causaliteit vast te stellen. Daarnaast, in lijn met wat we eerder schreven, moeten we ons realiseren dat correlaties betrekking hebben op het niveau van de groep. Binnen die groep is er altijd nog een hele hoop variatie die maakt dat wat voor de ene persoon geldt niet voor de andere persoon hoeft te gelden. Sommige personen worden bijvoorbeeld misselijk van roken en denken wel drie keer na voordat ze dat met alcohol combineren. In het probleem over Causaliteit komen deze en andere vraagstukken verder aan bod, alsmede de mogelijke valkuilen.</p>
 </section>
 <section id="assumpties-correlatie" class="level2" data-number="15.3">
 <h2 data-number="15.3" class="anchored" data-anchor-id="assumpties-correlatie"><span class="header-section-number">15.3</span> Assumpties correlatie</h2>
 <p>Ten slotte is het goed nog even kort stil te staan bij de assumpties achter het berekenen van een correlatie:</p>
 <ol type="1">
-<li><p>Beide variabelen moeten kwantitatief zijn (interval of ratio)</p></li>
-<li><p>Er moet een lineair verband zijn tussen de variabelen. Dus bijvoorbeeld niet curvilineair zoals bij <a href="#sec-intuitiecor" class="quarto-xref"><span>Section 15.1.2</span></a>.</p></li>
-<li><p>Beide variabelen moeten bij benadering normaal verdeeld zijn</p></li>
-<li><p>Er mogen geen extreme uitschieters (outliers) in de data zitten. Dit zijn waarden die heel sterk afwijken van de rest. Je kunt bij de <a href="./002-04-relatiesvariabelen.html#sec-kwantikwanti">spreidingsdiagram</a> zien dat er één respondent is die veel meer rookt dan de rest (ruim 100 sigaretten). Dit zou mogelijk de correlatie kunnen vertekenen.</p></li>
+<li>Beide variabelen moeten kwantitatief zijn (interval of ratio)</li>
+<li>Er moet een lineair verband zijn tussen de variabelen. Dus bijvoorbeeld niet curvilineair zoals bij <a href="#sec-intuitiecor" class="quarto-xref"><span>Section 15.1.2</span></a>.</li>
+<li>Beide variabelen moeten bij benadering normaal verdeeld zijn</li>
+<li>Er mogen geen extreme uitschieters (outliers) in de data zitten. Dit zijn waarden die heel sterk afwijken van de rest. Je kunt bij de <a href="./002-04-relatiesvariabelen.html#sec-kwantikwanti">spreidingsdiagram</a> zien dat er één respondent is die veel meer rookt dan de rest (ruim 100 sigaretten). Dit zou mogelijk de correlatie kunnen vertekenen.</li>
 </ol>
 </section>
 <section id="samenvatting" class="level2" data-number="15.4">
 <h2 data-number="15.4" class="anchored" data-anchor-id="samenvatting"><span class="header-section-number">15.4</span> Samenvatting</h2>
-<p>Een correlatie is een maat van samenhang die tussen de -1 en 1 uitdrukt hoe sterk het verband is tussen twee kwantitatieve variabelen. Deze berekenen we met als uitgangspunt de gezamenlijke variantie van x en y. Het toetsen van de nulhypothese (geen correlatie) kan via statistische significantie, een betrouwbaarheidsinterval en de Bayes factor. We kunnen deze diverse methoden gebruiken om de praktische significantie vast te stellen. Verder is correlatie nog geen causatie, en zijn er diverse assumpties bij het toetsen van een correlatie.</p>
+<p>Een correlatie is een maat van samenhang die tussen de -1 en 1 uitdrukt hoe sterk het verband is tussen twee kwantitatieve variabelen. Deze berekenen we met als uitgangspunt de gezamenlijke variantie van x en y (op het niveau van de groep). Het toetsen van de nulhypothese (geen correlatie) kan via statistische significantie, een betrouwbaarheidsinterval en de Bayes factor. We kunnen deze diverse methoden gebruiken om de praktische significantie vast te stellen. Verder moeten we oppassen met causale interpretaties van correlaties, en zijn er diverse assumpties bij het toetsen van een correlatie.</p>
 
 
 </section>
@@ -798,15 +787,50 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -885,7 +909,8 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -894,8 +919,69 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -909,6 +995,7 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1071,44 +1158,54 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1207,7 +1304,10 @@ Bayes factor type: BFcorrelation, Jeffreys-beta*</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./005-02-Chi2.html" class="pagination-link" aria-label="Chi-kwadraat">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chi-kwadraat</span></span>
