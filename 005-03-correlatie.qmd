@@ -15,13 +15,13 @@ In de criminologie zijn we ook geïnteresseerd in correlaties. Bijvoorbeeld tuss
 
 We behandelen een correlatie hier dus in engere zin: als de sterkte van een verband tussen **twee kwantitatieve variabelen**. We gaan in op de volgende aspecten rondom een correlatie: hoe je deze berekent, statistische significantie en Bayes factor, een betrouwbaarheidsinterval, de assumpties en waar je op moet letten bij de interpretatie. Belangrijk om te onthouden is dat een correlatie een populatieparameter is, net als andere populatieparameters die we hebben behandeld (proportie, gemiddelde, verschil in gemiddeldes, etc.). We willen dus schatten hoe sterk een verband tussen twee zaken is binnen een populatie.
 
-We richtingen ons hier op de **Pearson** **correlatie**, die we aanduiden met de letter $r$ .[^005-03-correlatie-1] Er bestaat ook nog de Spearman correlatie $\rho$ die gebruiken als minstens één van de twee variabelen een ordinaal meetniveau heeft, maar die laten we buiten beschouwing.
+We richtingen ons hier op de **Pearson** **correlatie**, die we aanduiden met de letter $r$ .[^005-03-correlatie-1] Er bestaat ook nog de Spearman correlatie $\rho$ die we gebruiken als minstens één van de twee variabelen een ordinaal meetniveau heeft, maar die laten we hier buiten beschouwing.
 
 [^005-03-correlatie-1]: Footnote Pearson
 
 ## Pils en paffen
 
-Voor het voorbeeld grijpen we terug op wat we eerder behandeld hebben: [de relatie](002-04-relatiesvariabelen.qmd#sec-nominaalordinaal#sec-kwantikwanti) tussen het aantal genuttigde glazen alcohol en aantal sigaretten op een uitgaansdag.[^005-03-correlatie-2] We kunnen verwachten dat uitgaanders die meer drinken ook meer zullen roken, omdat drinken de trek in een sigaret vergroot voor veel mensen. Toch zullen we dit tweezijdig toetsen, zoals uitgelegd bij [Aspecten van hypothesetoetsing](004-02-aspectenhypo.qmd).[^005-03-correlatie-3]
+Voor het voorbeeld grijpen we terug op wat we eerder onderzocht hebben: [de relatie](002-04-relatiesvariabelen.qmd#sec-kwantikwanti) tussen het aantal genuttigde glazen alcohol en aantal sigaretten op een uitgaansdag.[^005-03-correlatie-2] We kunnen verwachten dat uitgaanders die meer drinken ook meer zullen roken, omdat drinken de trek in een sigaret vergroot voor veel mensen. Toch zullen we dit tweezijdig toetsen, zoals uitgelegd bij [Aspecten van hypothesetoetsing](004-02-aspectenhypo.qmd).[^005-03-correlatie-3]
 
 [^005-03-correlatie-2]: Dit voorbeeld heeft alleen betrekking op uitgaanders die zowel minstens één glas alcohol als één sigaret hebben geconsumeerd.
 
