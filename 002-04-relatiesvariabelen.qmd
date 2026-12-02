@@ -144,7 +144,7 @@ Ook hier geldt weer: het onderzoeken van een beschrijvende relatie tussen ordina
 
 ## Kwantitatief vs. kwantitatief {#sec-kwantikwanti}
 
-Als laatste onderzoeken we de relatie tussen twee kwantitatieve variabelen. Het makkelijkst is om deze relatie direct te visualiseren (later in de cursus kijken we naar correlatie, een associatiemaat voor de sterkte van de relatie). We nemen de relatie tussen het aantal glazen alcohol op een uitgaansdag (`glazen_alcohol_uitgaansdag`) en het aantal gerookte sigaretten. Het gaat hier om jongeren die dus zowel alcohol drinken als roken tijdens het uitgaan. Verder zijn dit twee ratio variabelen (bedenk waarom).
+Als laatste onderzoeken we de relatie tussen twee kwantitatieve variabelen. Het makkelijkst is om deze relatie direct te visualiseren (later in de cursus kijken we naar [correlatie](005-03-correlatie.qmd), een associatiemaat voor de sterkte van de relatie). We nemen de relatie tussen het aantal glazen alcohol op een uitgaansdag (`glazen_alcohol_uitgaansdag`) en het aantal gerookte sigaretten. Het gaat hier om jongeren die dus zowel alcohol drinken als roken tijdens het uitgaan. Verder zijn dit twee ratio variabelen (bedenk waarom).
 
 Om de relatie te visualiseren, maken we eerst gebruik van een spreidingsdiagram.
 

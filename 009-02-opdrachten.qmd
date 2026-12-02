@@ -1,3 +1,10 @@
-# Opdrachten
+---
+title: "Opdrachten"
+format: html
+resources:
+  - data/data_uitgaan.rds
+---
 
-Volgt
+Dataset: download [hier](data/data_uitgaan.rds){download="data_uitgaan.rds"}
+
+Practicum 1: download hier

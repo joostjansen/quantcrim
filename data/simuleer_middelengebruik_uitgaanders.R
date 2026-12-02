@@ -652,11 +652,191 @@ met_eigen_seed(2027, {
   for (middel in names(temperatuur_param)) {
     r <- resultaten[[middel]]
     niveau <- r$ooit + r$laatste_jaar + ifelse(is.na(r$frequentie), 0, as.numeric(r$frequentie))
-    z_temp <- 0.50 * scale(niveau)[, 1] + sqrt(1 - 0.50^2) * rnorm(n)
+    if (middel == "tabak") {
+      # Voor tabak hangt de temperatuur ook redelijk sterk samen (r ca. 0,5-0,6)
+      # met het aantal sigaretten op een uitgaansdag (bij rokers). Alleen deze
+      # temperatuur wordt hierdoor anders; sigaretten_uitgaansdag zelf blijft
+      # ongewijzigd. Niet-rokers (NA op sigaretten) krijgen alleen het
+      # gebruiksniveau als voorspeller. Het aantal trekkingen blijft gelijk,
+      # dus de temperaturen van de andere middelen veranderen niet.
+      z_niveau <- scale(niveau)[, 1]
+      z_sig    <- rep(0, n)
+      rokers_t <- which(!is.na(sigaretten_uitgaansdag))
+      z_sig[rokers_t] <- scale(sigaretten_uitgaansdag[rokers_t])[, 1]
+      voorspeller <- scale(0.35 * z_niveau + 0.65 * z_sig)[, 1]
+      z_temp <- 0.55 * voorspeller + sqrt(1 - 0.55^2) * rnorm(n)
+    } else {
+      z_temp <- 0.50 * scale(niveau)[, 1] + sqrt(1 - 0.50^2) * rnorm(n)
+    }
     score  <- round(pmin(pmax(temperatuur_param[[middel]][1] + temperatuur_param[[middel]][2] * z_temp, 0), 100))
     score[rbinom(n, 1, 0.03) == 1] <- NA
     gevoelstemperatuur[[middel]] <- as.integer(score)
   }
+})
+
+
+## 11b. Werk, uitgaansgedrag en bezoek aan uitgaansgelegenheden -----------------
+# LET OP: alle variabelen in deze sectie zijn FICTIEF (niet uit het rapport),
+# toegevoegd op verzoek van de docent als oefenmateriaal. Verdelingen en
+# samenhangen zijn docentenaannames. Ook hier geldt: de trekkingen gebeuren
+# in een EIGEN random-stream, zodat alle eerdere scores gelijk blijven.
+#
+# Volgorde van afleiding:
+#   1. voornaamste_bezigheid, betaalde_baan en baan_aantal_uren (werk)
+#   2. bezoek aan bar/huisfeest/concert/club/dance in de afgelopen 4 weken
+#      (hangen mede af van gebruik, gezondheid, stedelijkheid, waardering van
+#      het uitgaansleven en het aantal werkuren)
+#   3. aant_dagen_uitgaan_4wk (hangt samen met de bezoekvariabelen)
+
+met_eigen_seed(2029, {
+  
+  z_std <- function(x) scale(x)[, 1]
+  lft_z <- z_std(leeftijd)
+  opl_z <- z_std(as.numeric(opleidingsniveau))
+  
+  ## 11b.1 Voornaamste bezigheid ----------------------------------------------
+  # Student ca. 40% / werkende ca. 55% / niet-werkzaam ca. 5%. Oudere
+  # respondenten zijn vaker werkende dan student.
+  voornaamste_bezigheid <- rep(NA_character_, n)
+  niet_werkzaam <- sample(n, round(0.05 * n))
+  voornaamste_bezigheid[niet_werkzaam] <- "niet-werkzaam"
+  overig <- setdiff(seq_len(n), niet_werkzaam)
+  z_werk <- 0.8 * lft_z[overig] + rnorm(length(overig))
+  voornaamste_bezigheid[overig] <- as.character(
+    trek_frequentie(z_werk, c(40, 55) / 95 * 100, c("student", "werkende"))
+  )
+  voornaamste_bezigheid <- factor(voornaamste_bezigheid,
+                                  levels = c("student", "werkende", "niet-werkzaam"))
+  
+  ## 11b.2 Betaalde baan (omvang) -----------------------------------------------
+  # Totaal: geen ca. 12% / minder dan 12 uur ca. 13% / 12-35 uur ca. 30% /
+  # minimaal 36 uur ca. 45%. De verdeling is consistent met de bezigheid:
+  # niet-werkzamen hebben geen baan, werkenden werken minstens 12 uur,
+  # studenten hebben meestal geen of een kleine baan. Binnen elke groep hebben
+  # hoger opgeleiden en oudere respondenten vaker een grotere baan (lichte
+  # positieve samenhang).
+  baan_labels <- c("geen", "minder dan 12 uur p.w.", "12-35 uur p.w.", "minimaal 36 uur p.w.")
+  baan_pct <- list(                          # in % van de totale steekproef
+    "student"       = c(7, 13, 18, 2),
+    "werkende"      = c(0, 0, 12, 43),
+    "niet-werkzaam" = c(5, 0, 0, 0)
+  )
+  z_baan <- 0.5 * lft_z + 0.3 * opl_z + rnorm(n)
+  betaalde_baan <- rep(NA_character_, n)
+  for (groep in names(baan_pct)) {
+    idx <- which(voornaamste_bezigheid == groep)
+    pct <- baan_pct[[groep]] / sum(baan_pct[[groep]]) * 100
+    betaalde_baan[idx] <- as.character(trek_frequentie(z_baan[idx], pct, baan_labels))
+  }
+  betaalde_baan <- factor(betaalde_baan, levels = baan_labels, ordered = TRUE)
+  
+  ## 11b.3 Aantal uren betaald werk per week ------------------------------------
+  # Alleen voor wie een betaalde baan heeft (anders NA); de waarden liggen
+  # binnen de categorie van betaalde_baan. Licht positieve samenhang met de
+  # waardering van het uitgaansleven (binnen elke categorie).
+  trek_uren <- list(
+    "minder dan 12 uur p.w." = function(k) pmin(pmax(round(rnorm(k, 8, 2.5)), 2), 11),
+    "12-35 uur p.w."         = function(k) pmin(pmax(round(rnorm(k, 24, 6)), 12), 35),
+    "minimaal 36 uur p.w."   = function(k) sample(36:48, k, replace = TRUE,
+      prob = c(0.26, 0.05, 0.05, 0.05, 0.37, 0.04, 0.03, 0.02, 0.03, 0.03, 0.03, 0.02, 0.02))
+  )
+  waard_z <- z_std(waardering_uitgaansleven)
+  baan_aantal_uren <- rep(NA_integer_, n)
+  for (categorie in names(trek_uren)) {
+    idx <- which(betaalde_baan == categorie)
+    if (length(idx) == 0) next
+    waarden <- sort(trek_uren[[categorie]](length(idx)))
+    z_uren  <- 0.3 * waard_z[idx] + rnorm(length(idx))
+    baan_aantal_uren[idx[order(z_uren)]] <- as.integer(waarden)
+  }
+  
+  ## 11b.4 Bezoek aan uitgaansgelegenheden in de afgelopen 4 weken (ja/nee) ------
+  # Logistisch model per gelegenheid; het intercept wordt gekalibreerd op het
+  # gewenste percentage 'ja'. De effecten zijn log-odds per standaarddeviatie:
+  # ca. 0,2-0,3 = licht, 0,5 = redelijk, 0,8-0,9 = sterk.
+  gebruiksniveau <- function(r) r$laatste_jaar + ifelse(is.na(r$frequentie), 0, as.numeric(r$frequentie))
+  
+  alcohol_z <- z_std(z_std(gebruiksniveau(resultaten$alcohol)) +
+                       z_std(ifelse(is.na(glazen_uitgaansdag), 0, glazen_uitgaansdag)))
+  sigaret_z <- z_std(ifelse(is.na(sigaretten_uitgaansdag), 0, sigaretten_uitgaansdag))
+  andere_z  <- z_std(gebruiksniveau(resultaten$cannabis) + gebruiksniveau(resultaten$xtc) +
+                       gebruiksniveau(resultaten$cocaine) + gebruiksniveau(resultaten$mmc) +
+                       gebruiksniveau(resultaten$amfetamine))
+  xtc_z     <- z_std(gebruiksniveau(resultaten$xtc))
+  cocaine_z <- z_std(gebruiksniveau(resultaten$cocaine))
+  amfet_z   <- z_std(gebruiksniveau(resultaten$amfetamine))
+  gezond_z  <- z_std(as.integer(ervaren_gezondheid))     # hoger = gezonder
+  steden_z  <- z_std(stedelijkheid_num)                  # hoger = stedelijker
+  uren_z    <- z_std(ifelse(is.na(baan_aantal_uren), 0, baan_aantal_uren))
+  
+  # Algemene uitgaansneiging: gedeelde latente factor (zorgt dat bezoeken aan
+  # verschillende gelegenheden onderling samenhangen) + licht negatieve
+  # samenhang met gezondheid en werkuren, licht positieve samenhang met
+  # stedelijkheid en waardering van het uitgaansleven.
+  uitgaan_latent <- rnorm(n)
+  algemeen <- 0.6 * uitgaan_latent - 0.25 * gezond_z + 0.20 * steden_z +
+    0.20 * waard_z - 0.60 * uren_z
+  
+  trek_bezoek <- function(specifiek, doel_pct) {
+    effecten <- specifiek + algemeen
+    b <- kalibreer_intercept(doel_pct, effecten)
+    rbinom(n, 1, plogis(b + effecten))
+  }
+  
+  bezoek_bar_4wk      <- trek_bezoek(0.80 * alcohol_z + 0.50 * sigaret_z + 0.25 * andere_z, 80)
+  bezoek_huisfeest_4wk <- trek_bezoek(0.70 * alcohol_z + 0.50 * sigaret_z + 0.30 * andere_z, 50)
+  bezoek_concert_4wk  <- trek_bezoek(0.30 * alcohol_z + 0.20 * sigaret_z, 40)
+  bezoek_club_4wk     <- trek_bezoek(0.90 * xtc_z + 0.70 * cocaine_z + 0.35 * amfet_z, 35)
+  bezoek_dance_4wk    <- trek_bezoek(0.90 * xtc_z + 0.70 * cocaine_z + 0.35 * amfet_z, 30)
+  
+  ## 11b.5 Aantal dagen uitgegaan in de afgelopen 4 weken ----------------------
+  # Gemiddelde ca. 6,5 dagen, sd ca. 4 (negatief-binomiaal, max. 28 dagen).
+  # De waarden worden gekoppeld aan de bezoekvariabelen via hun rang, zodat de
+  # verdeling exact klopt en de samenhang positief is. Wie een gelegenheid
+  # heeft bezocht is minstens 1 dag uitgegaan.
+  bezoeken_som <- bezoek_bar_4wk + bezoek_huisfeest_4wk + bezoek_concert_4wk +
+    bezoek_club_4wk + bezoek_dance_4wk
+  z_dagen <- 0.6 * z_std(bezoeken_som) + 0.2 * uitgaan_latent + 0.7 * rnorm(n)
+  dagen_waarden <- sort(pmin(rnbinom(n, mu = 6.5, size = 4.45), 28))
+  aant_dagen_uitgaan_4wk <- integer(n)
+  aant_dagen_uitgaan_4wk[order(z_dagen)] <- as.integer(dagen_waarden)
+  aant_dagen_uitgaan_4wk <- ifelse(bezoeken_som >= 1, pmax(aant_dagen_uitgaan_4wk, 1L), aant_dagen_uitgaan_4wk)
+})
+
+
+## 11c. Bruto maandinkomen (eigen random-stream) -----------------------------
+# LET OP: FICTIEF (niet uit het rapport; het rapport bevat geen inkomens). Een
+# redelijk realistisch bruto maandinkomen UIT BETAALD WERK (in euro's), op
+# basis van het demografische profiel. Opzet: inkomen = werkuren per maand x
+# bruto uurloon. De volgende samenhangen volgen daaruit:
+#   - werk: wie meer uren werkt verdient meer (uren per week x 4,33 weken);
+#     wie geen betaalde baan heeft, heeft geen inkomen uit werk (NA).
+#   - opleiding: het basisuurloon is hoger bij een hoger opleidingsniveau
+#     (docentenaanname: laag 13 / midden 15,50 / hoog 19 euro bruto per uur
+#     voor 22-jarigen).
+#   - leeftijd: tot 22 jaar loopt het uurloon op richting het basisniveau
+#     (jeugdlonen en bijbaantjes: ca. 45% op 16 jaar, ca. 80% op 20 jaar),
+#     daarna groeit het met ca. 3% per jaar ervaring.
+#   - geslacht: vrouwen verdienen gemiddeld 5% minder per uur (gender pay gap,
+#     docentenaanname); 'anders' is als referentie behandeld (geen verschil).
+#   - lognormale ruis (sd ca. 0,2) voor onverklaarde verschillen.
+#   - zelfrapportage: ca. 60% geeft een bedrag afgerond op 50 euro, de rest
+#     op 10 euro; ca. 5% van de werkenden vult het inkomen niet in (NA).
+
+met_eigen_seed(2031, {
+  basis_uurloon <- c(laag = 13, midden = 15.5, hoog = 19)[as.character(opleidingsniveau)]
+  
+  leeftijdsfactor <- pmin(1, 0.45 + 0.09 * (leeftijd - 16)) * (1 + 0.03 * pmax(leeftijd - 22, 0))
+  geslachtsfactor <- ifelse(geslacht == "vrouw", 0.95, 1)
+  
+  uurloon <- basis_uurloon * leeftijdsfactor * geslachtsfactor * exp(rnorm(n, 0, 0.2))
+  inkomen_ruw <- baan_aantal_uren * 4.33 * uurloon        # NA zonder betaalde baan
+  
+  rond_op_vijftig <- rbinom(n, 1, 0.60) == 1
+  bruto_maandinkomen <- as.integer(ifelse(rond_op_vijftig,
+                                          round(inkomen_ruw / 50) * 50,
+                                          round(inkomen_ruw / 10) * 10))
+  bruto_maandinkomen[rbinom(n, 1, 0.05) == 1] <- NA      # wil/kan niet invullen
 })
 
 
@@ -689,12 +869,22 @@ drugs$gemoed_dinsdag_na_xtc        <- gemoed_dinsdag_na_xtc
 drugs$gemoed_dinsdag_na_mmc        <- gemoed_dinsdag_na_mmc
 drugs$gemoed_dinsdag_na_amfetamine <- gemoed_dinsdag_na_amfetamine
 drugs$waardering_uitgaansleven     <- waardering_uitgaansleven
+drugs$voornaamste_bezigheid        <- voornaamste_bezigheid
+drugs$betaalde_baan                <- betaalde_baan
+drugs$baan_aantal_uren                  <- baan_aantal_uren
+drugs$bruto_maandinkomen           <- bruto_maandinkomen
+drugs$bezoek_bar_4wk               <- bezoek_bar_4wk
+drugs$bezoek_huisfeest_4wk         <- bezoek_huisfeest_4wk
+drugs$bezoek_concert_4wk           <- bezoek_concert_4wk
+drugs$bezoek_club_4wk              <- bezoek_club_4wk
+drugs$bezoek_dance_4wk             <- bezoek_dance_4wk
+drugs$aant_dagen_uitgaan_4wk       <- aant_dagen_uitgaan_4wk
 
 # Kolomvolgorde in drie groepen:
-#   A. demografische variabelen
+#   A. demografische variabelen (incl. werk)
 #   B. per middel alle variabelen bij elkaar (gebruik, hoeveelheden,
 #      acceptatie, gemoed na gebruik, gevoelstemperatuur)
-#   C. attitudes en overige variabelen
+#   C. uitgaansgedrag, attitudes en overige variabelen
 extra_per_middel <- list(
   alcohol    = c("glazen_alcohol_uitgaansdag", "acceptatie_alcohol_vrienden"),
   tabak      = "sigaretten_uitgaansdag",
@@ -708,11 +898,14 @@ middelen_volgorde <- c("alcohol", "tabak", "vapen", "cannabis",
 
 kolomvolgorde <- c(
   "respondentnr", "geslacht", "leeftijd", "opleidingsniveau", "stedelijkheid",
+  "voornaamste_bezigheid", "betaalde_baan", "baan_aantal_uren", "bruto_maandinkomen",
   unlist(lapply(middelen_volgorde, function(m) c(
     paste0(m, c("_ooit", "_laatste_jaar", "_frequentie")),
     extra_per_middel[[m]],
     paste0("gevoelstemperatuur_", m)
   ))),
+  "bezoek_bar_4wk", "bezoek_huisfeest_4wk", "bezoek_concert_4wk",
+  "bezoek_club_4wk", "bezoek_dance_4wk", "aant_dagen_uitgaan_4wk",
   "makkelijk_aan_drugs_komen", "waardering_uitgaansleven",
   "ervaren_gezondheid", "manier_verkrijgen_drugs"
 )
@@ -822,6 +1015,65 @@ for (m in middelen_volgorde) {
 }
 
 
+cat("\n--- NIEUW: werk (FICTIEF) ---\n")
+print(round(prop.table(table(drugs$voornaamste_bezigheid)) * 100, 1))
+print(round(prop.table(table(drugs$betaalde_baan)) * 100, 1))
+print(table(drugs$voornaamste_bezigheid, drugs$betaalde_baan))
+cat(sprintf("r(betaalde_baan, leeftijd) = %.2f | r(betaalde_baan, opleiding) = %.2f\n",
+            cor(as.numeric(drugs$betaalde_baan), drugs$leeftijd),
+            cor(as.numeric(drugs$betaalde_baan), as.numeric(drugs$opleidingsniveau), use = "complete.obs")))
+print(tapply(drugs$baan_aantal_uren, drugs$betaalde_baan, function(x) if (all(is.na(x))) c(n = 0) else c(n = sum(!is.na(x)), min = min(x, na.rm = TRUE), gem = round(mean(x, na.rm = TRUE), 1), max = max(x, na.rm = TRUE))))
+
+cat("\n--- NIEUW: bezoek aan uitgaansgelegenheden, afgelopen 4 weken (% ja; doel: bar 80 / huisfeest 50 / concert 40 / club 35 / dance 30) ---\n")
+bezoek_vars <- c("bezoek_bar_4wk", "bezoek_huisfeest_4wk", "bezoek_concert_4wk", "bezoek_club_4wk", "bezoek_dance_4wk")
+print(round(colMeans(drugs[, bezoek_vars]) * 100, 1))
+
+cat("\n--- NIEUW: samenhang (Pearson r) tussen bezoekvariabelen en gebruik/overig ---\n")
+gebruiksniveau_ctrl <- function(m) resultaten[[m]]$laatste_jaar +
+  ifelse(is.na(resultaten[[m]]$frequentie), 0, as.numeric(resultaten[[m]]$frequentie))
+ctrl_data <- cbind(
+  drugs[, c(bezoek_vars, "aant_dagen_uitgaan_4wk")],
+  alcohol_gebruik = gebruiksniveau_ctrl("alcohol"),
+  glazen          = ifelse(is.na(drugs$glazen_alcohol_uitgaansdag), 0, drugs$glazen_alcohol_uitgaansdag),
+  sigaretten      = ifelse(is.na(drugs$sigaretten_uitgaansdag), 0, drugs$sigaretten_uitgaansdag),
+  xtc_gebruik     = gebruiksniveau_ctrl("xtc"),
+  cocaine_gebruik = gebruiksniveau_ctrl("cocaine"),
+  amfetamine_gebruik = gebruiksniveau_ctrl("amfetamine"),
+  cannabis_gebruik   = gebruiksniveau_ctrl("cannabis"),
+  gezondheid      = as.integer(drugs$ervaren_gezondheid),
+  stedelijkheid   = 6 - as.integer(drugs$stedelijkheid),
+  waardering      = drugs$waardering_uitgaansleven,
+  baan_aantal_uren     = drugs$baan_aantal_uren
+)
+print(round(cor(ctrl_data, use = "pairwise.complete.obs")[
+  c(bezoek_vars, "aant_dagen_uitgaan_4wk"),
+  c("alcohol_gebruik", "glazen", "sigaretten", "cannabis_gebruik", "xtc_gebruik", "cocaine_gebruik",
+    "amfetamine_gebruik", "gezondheid", "stedelijkheid", "waardering", "baan_aantal_uren")], 2))
+
+cat("\n--- NIEUW: aantal dagen uitgegaan, afgelopen 4 weken (doel: gem. 6,5, sd 4) ---\n")
+cat(sprintf("gemiddelde: %.1f | sd: %.1f | min: %d | max: %d\n",
+            mean(drugs$aant_dagen_uitgaan_4wk), sd(drugs$aant_dagen_uitgaan_4wk),
+            min(drugs$aant_dagen_uitgaan_4wk), max(drugs$aant_dagen_uitgaan_4wk)))
+print(round(cor(drugs[, c(bezoek_vars, "aant_dagen_uitgaan_4wk")])["aant_dagen_uitgaan_4wk", bezoek_vars], 2))
+
+
+cat("\n--- NIEUW: bruto maandinkomen uit werk (FICTIEF, euro) ---\n")
+print(summary(drugs$bruto_maandinkomen))
+cat("Aantal NA:", sum(is.na(drugs$bruto_maandinkomen)), "| waarvan zonder baan:", sum(drugs$betaalde_baan == "geen"), "\n")
+cat("\nGemiddeld inkomen naar betaalde baan:\n")
+print(round(tapply(drugs$bruto_maandinkomen, drugs$betaalde_baan, mean, na.rm = TRUE)))
+cat("\nGemiddeld inkomen naar opleidingsniveau (alleen minstens 36 uur p.w.):\n")
+print(round(tapply(drugs$bruto_maandinkomen[drugs$betaalde_baan == "minimaal 36 uur p.w."],
+                   drugs$opleidingsniveau[drugs$betaalde_baan == "minimaal 36 uur p.w."], mean, na.rm = TRUE)))
+cat("\nGemiddeld inkomen naar geslacht (alleen minstens 36 uur p.w.):\n")
+print(round(tapply(drugs$bruto_maandinkomen[drugs$betaalde_baan == "minimaal 36 uur p.w."],
+                   drugs$geslacht[drugs$betaalde_baan == "minimaal 36 uur p.w."], mean, na.rm = TRUE)))
+cat(sprintf("\nr(inkomen, leeftijd) = %.2f | r(inkomen, opleiding) = %.2f | r(inkomen, werkuren) = %.2f\n",
+            cor(drugs$bruto_maandinkomen, drugs$leeftijd, use = "complete.obs"),
+            cor(drugs$bruto_maandinkomen, as.numeric(drugs$opleidingsniveau), use = "complete.obs"),
+            cor(drugs$bruto_maandinkomen, drugs$baan_aantal_uren, use = "complete.obs")))
+
+
 ## 13b. "Weet niet" bij de frequentievariabelen ------------------------------
 # Bij elke _frequentie-variabele geven enkele laatste-jaar-gebruikers (per
 # variabele willekeurig 8 tot 12 respondenten) als antwoord "weet niet". Dit is
@@ -844,6 +1096,22 @@ met_eigen_seed(2028, {
     antwoorden[gekozen] <- "weet niet"
     drugs[[frequentie_var]] <- factor(antwoorden, levels = c(frequentie_labels, "weet niet"))
   }
+})
+
+
+## 13c. Missende waarden bij de uitgaansvariabelen ---------------------------
+# Willekeurige item-nonrespons (docentenaanname): ca. 3% missend per
+# bezoekvariabele (10 respondenten) en ca. 4,5% bij aant_dagen_uitgaan_4wk
+# (16 respondenten). Eigen random-stream, zodat alle andere scores gelijk
+# blijven. Dit gebeurt na de controles hierboven, zodat die op de volledige
+# data rekenen.
+
+met_eigen_seed(2030, {
+  for (v in c("bezoek_bar_4wk", "bezoek_huisfeest_4wk", "bezoek_concert_4wk",
+              "bezoek_club_4wk", "bezoek_dance_4wk")) {
+    drugs[[v]][sample(n, 10)] <- NA
+  }
+  drugs$aant_dagen_uitgaan_4wk[sample(n, 16)] <- NA
 })
 
 
@@ -881,11 +1149,19 @@ for (variabele in ja_nee_variabelen) {
   drugs[[variabele]] <- factor(drugs[[variabele]], levels = c(0, 1), labels = c("nee", "ja"))
 }
 
+# Ook de bezoekvariabelen (bar, huisfeest, concert, club, dance) zijn ja/nee
+for (variabele in grep("^bezoek_.*_4wk$", names(drugs), value = TRUE)) {
+  drugs[[variabele]] <- factor(drugs[[variabele]], levels = c(0, 1), labels = c("nee", "ja"))
+}
+
 head(drugs[, c("respondentnr", "geslacht", "leeftijd", "alcohol_laatste_jaar")])
 
 
-## 16. Hercodeer cannabis_frequentie voor practicum 1
+## 16. Hercodeer variabelen voor practica ------------------------
 
+library(dplyr)
+
+# hercoderen van cannabis_frequentie
 drugs$cannabis_frequentie_her2 <- 
   recode_values(drugs$cannabis_frequentie,
                 "een keer"                ~ "maandelijks of minder",
@@ -896,6 +1172,13 @@ drugs$cannabis_frequentie_her2 <-
                 "een paar keer per week"  ~ "wekelijks",
                 "(bijna) elke dag"        ~ "wekelijks",
                 "weet niet"               ~  NA)
+
+# hercoderen van baan_aantal_uren
+drugs$baan_aantal_uren_cat2 <- recode_values(drugs$baan_aantal_uren,
+                                                   0:12  ~ "0-12 uur",
+                                                   13:35 ~ "13-35 uur",
+                                                   36:48 ~ "36-48 uur",
+                                                   NA    ~ NA)
 
 ## 17. Opslaan ----------------------------------------------------------------
 # Wordt weggeschreven naar een 'data/' submap van de werkmap; deze wordt
