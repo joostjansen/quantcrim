@@ -71,7 +71,7 @@ In principe hebben we alle elementen in deze formule al eerder behandeld: indivi
 
 Dit illustreren we verder aan de hand van een voorbeeld. We gaan de correlatie berekenen tussen aantal glazen alcohol `glazen_alcohol_uitgaansdag` en aantal sigaretten `sigaretten_uitgaansdag` voor voorbeelddata van vijf respondenten. We nemen aan de correlatie hiertussen 0,35 is, wat duidt op een zwak tot matig verband.
 
-![](afbeeldingen/correlatie_alcohol_sigaretten.png)De figuur hierboven toont hoe je voor respondenten hun bijdrage aan de correlatie berekent. Het gemiddelde voor glazen alcohol $\bar{x}$ is hier 6 en het gemiddelde van aantal sigaretten $\bar{y}$ is 5. Respondent 1 heeft 2 glazen alcohol gedronken en 2 sigaretten gerookt. Voor respondent 1 is de afwijking tot het gemiddelde $\bar{x}$ 4 glazen alcohol en tot het gemiddelde $\bar{y}$ 3 sigaretten. Dit vermenigvuldigen we met elkaar: $-4*-3=12$ . Dit doen we voor alle vijf respondenten. Zie de tabel hieronder voor de uitwerking.
+![](afbeeldingen/correlatie_alcohol_sigaretten.png)De figuur hierboven toont hoe je voor respondenten hun bijdrage aan de correlatie berekent. Het gemiddelde voor glazen alcohol $\bar{x}$ is hier 6 en het gemiddelde van aantal sigaretten $\bar{y}$ is 5. Respondent 1 heeft 2 glazen alcohol gedronken en 2 sigaretten gerookt. Voor respondent 1 is de afwijking tot het gemiddelde $\bar{x}$ 4 glazen alcohol en tot het gemiddelde $\bar{y}$ 3 sigaretten. Dit vermenigvuldigen we met elkaar: $(-4)*(-3)=12$ . Dit doen we voor alle vijf respondenten. Zie de tabel hieronder voor de uitwerking.
 
 | Respondent     | $x$ | $y$ | $(x_i - \bar{x})(y_i - \bar{y})$ |
 |----------------|-----|-----|----------------------------------|

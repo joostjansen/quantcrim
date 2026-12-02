@@ -3,8 +3,13 @@ title: "Opdrachten"
 format: html
 resources:
   - data/data_uitgaan.rds
+  - opdrachten/Test_pract1.Rmd
 ---
 
-Dataset: download [hier](data/data_uitgaan.rds){download="data_uitgaan.rds"}
+## Dataset
 
-Practicum 1: download hier
+[downloadlink](data/data_uitgaan.rds){download="data_uitgaan.rds"}
+
+## Practica
+
+### Practicum 1
