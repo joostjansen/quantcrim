@@ -48,6 +48,8 @@ R is tenslotte een programma dat gevoelig is voor hoofd- en kleine letters, lees
 
 Op het eind van de opdracht maak je een pdf van dit bestand en lever je dit in via Canvas om aan de **inspanningsverplichting** te voldoen (**deadline: vrijdag 23:59**). Instructies daarvoor staan op het eind.
 
+Je mag samenwerken aan de opdracht, maar je moet je eigen antwoorden formuleren en authentiek werk inleveren. Opdrachten die identiek zijn aan anderen, worden gezien als **fraude**.
+
 ## Data laden
 
 Aan het begin van een analyse moeten we altijd als eerste de relevante packages laden. Die staan hieronder weergeven in het codeblok. Als het goed is, heb je deze al vooraf geïnstalleerd (zie [Installatie](https://joostjansen.github.io/quantcrim/001-01-installatie.html)). De code zal niet werken als je dit niet hebt gedaan.
