@@ -66,11 +66,16 @@ library(rmarkdown)
 
 De volgende stap is de dataset te laden die we gebruiken voor onze analyses. Dit is de synthetische dataset gebaseerd op Het Grote Uitgaansonderzoek, zoals beschreven onder [Data](https://joostjansen.github.io/quantcrim/002-01-data.html). Daarvoor moet je eerst de dataset [data_uitgaan.rds]{.underline} downloaden via [Opdrachten](https://joostjansen.github.io/quantcrim/009-02-opdrachten.html) als je dat nog niet gedaan hebt. Sla deze dataset op in je Bureaublad.
 
-Hieronder staat voorbeeldcode van hoe je data laadt in R. Deze code hoef je niet te runnen (zal ook niet werken).
+Hieronder staat voorbeeldcode van hoe je data laadt in R. Deze code hoef je niet te runnen (zal ook niet werken). Het staat hier apart voor Windows en Mac.
 
 ```{r}
-# laden data
+# laden data Windows
 data_uitgaan <- read_rds("C:/Users/gijs_/Desktop/data_uitgaan.rds")
+```
+
+```{r}
+# laden data Mac
+data_uitgaan <- read_rds("/Users/gijs_/Desktop/data_uitgaan.rds")
 ```
 
 Wat zie je hierboven?
@@ -85,7 +90,7 @@ Wat zie je hierboven?
 
 `<-` zorgt ervoor dat R de externe dataset opslaat in een dataframe object die we `data_uitgaan` noemen. Dit noemen we de *assignment operator.*
 
-Nu kun je de externe dataset zelf gaan laden. Zorg ervoor dat je de data hebt gedownload en opgeslagen op je Bureaublad. Pas vervolgens de code zo aan dat R de juiste locatie vindt van het bestand. Dit doe je door het juiste pad tussen aanhalingstekens aan te passen (`"Hier_jouw_pad/data_uitgaan.rds"`). Je kunt op je computer naar de locatie van het bestand gaan (Bureaublad) en dan via rechtermuisknop en 'Als pad kopiëren' de exacte locatie van het bestand vinden en hier plakken (bij Mac: ‘option’ op je toetsenbord indrukken). Let op dat je in R `/` gebruikt voor bestandslocaties in plaats van `\` (alleen voor Windows gebruikers). Dit moet je eventueel nog aanpassen. Zorg ervoor dat jouw code het voorbeeld volgt van het codeblok hierboven. Run vervolgens de code.
+Nu kun je de externe dataset zelf gaan laden. Zorg ervoor dat je de data hebt gedownload en opgeslagen op je Bureaublad. Pas vervolgens de code zo aan dat R de juiste locatie vindt van het bestand. Dit doe je door het juiste pad tussen aanhalingstekens aan te passen (`"Hier_jouw_pad/data_uitgaan.rds"`). Je kunt op je computer naar de locatie van het bestand gaan (Bureaublad) en dan via rechtermuisknop en 'Als pad kopiëren' de exacte locatie van het bestand vinden en hier plakken (bij Mac: ‘option’ op je toetsenbord indrukken). Let op dat je in R `/` gebruikt voor bestandslocaties in plaats van `\` (alleen anders voor Windows gebruikers). Dit moet je eventueel nog aanpassen. Zorg ervoor dat jouw code het voorbeeld volgt van het codeblok hierboven. Run vervolgens de code.
 
 1.  (Als je er echt niet uitkomt, kun je ook op het bestand van de externe dataset dubbelklikken en dit direct laden in R. Je krijg dan een pop-up met de vraag of je dit bestand direct wil laden in R. Klik op OK)
 
