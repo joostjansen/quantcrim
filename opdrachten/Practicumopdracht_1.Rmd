@@ -163,7 +163,7 @@ Je zou nu zelf in staat moeten zijn een tabel voor `opleidingsniveau` te maken. 
 
 ```{r}
 # tabel van opleidingsniveau met aantallen
-
+table(data)
 ```
 
 Als het is gelukt de tabel te maken, rapporteer dan hoeveel respondenten er voor elke categorie in de dataset zitten.
