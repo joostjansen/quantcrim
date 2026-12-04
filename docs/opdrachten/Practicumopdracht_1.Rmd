@@ -166,7 +166,7 @@ Je zou nu zelf in staat moeten zijn een tabel voor `opleidingsniveau` te maken. 
 table(data)
 ```
 
-Als het is gelukt de tabel te maken, rapporteer dan hoeveel respondenten er voor elke categorie in de dataset zitten.
+Als het is gelukt de tabel te maken, rapporteer dan hoeveel respondenten er voor elke categorie in de dataset zitten. Schrijf je bevindingen volledig uit (niet alleen cijfers noemen).
 
 > [Typ hier jouw antwoord]
 
@@ -190,7 +190,7 @@ Maak nu een tabel van opleidingsniveau met proporties. Op basis van bovenstaande
 
 ```
 
-Rapporteer nu de proporties voor elke categorie van de variabele `opleidingsniveau`. Wat valt je op?
+Rapporteer nu de proporties voor elke categorie van de variabele `opleidingsniveau`. Wat valt je op Schrijf je bevindingen op in een korte lopende tekst.
 
 > [Typ hier jouw antwoord]
 
@@ -382,7 +382,7 @@ Voor `gevoelstemperatuur_tabak` gebruiken we de functie `summary()`. Deze geeft 
 summary(data_uitgaan$gevoelstemperatuur_tabak)
 ```
 
-Je ziet dat de gemiddelde gevoelstemperatuur ten aanzien van tabak 35,2 is en de mediaan 35,0. De minimale score is 0 de maximale 100. Het aantal missings bedraagt 15. Dit is relatief laag ten opzichte van van de gehele dataset ($15/350=0,04$): 4%.
+Je ziet dat de gemiddelde gevoelstemperatuur ten aanzien van tabak 35,1 is en de mediaan 33,0. De minimale score is 0 de maximale 100. Het aantal missings bedraagt 15. Dit is relatief laag ten opzichte van van de gehele dataset ($15/350=0,04$): 4%.
 
 Maak nu een tabel voor `cannabis_ooit` waarin je ook de missings opvraagt en vraag tevens de centrum- en spreidingsmaten op voor `gevoelstemperatuur_cannabis`. Rapporteer daarna: het aantal personen dat ooit cannabis heeft gebruikt, de gemiddelde gevoelstemperatuur t.a.v. cannabis en het aantal missings per variabele. Typ de code in de volgende blokken.
 

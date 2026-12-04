@@ -107,10 +107,10 @@ We kunnen nu zien hoe dit werkt aan de hand van een voorbeeld. We trekken een st
 set.seed(42)
 
 # steekproef trekken van 30 personen uit populatie
-sample_30 <- slice_sample(data_uitgaan, n = 30)
+steekproef_30 <- slice_sample(data_uitgaan, n = 30)
 
 # proportie xtc-gebruikers berekenen
-table(sample_30$xtc_ooit) |> prop.table()
+table(steekproef_30$xtc_ooit) |> prop.table()
 ```
 
 De proportie xtc-gebruikers in deze steekproef is dus 0,633. Eerst berekenen we de nieuwe standaardfout:

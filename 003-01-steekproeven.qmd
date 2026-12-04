@@ -51,10 +51,10 @@ Voor het gedachte-experiment gaan we er even vanuit dat we de proportie van de p
 set.seed(010)
 
 # steekproef trekken van 30 personen uit populatie
-sample_30 <- slice_sample(data_uitgaan, n = 30)
+steekproef_30 <- slice_sample(data_uitgaan, n = 30)
 
 # proportie xtc-gebruikers berekenen
-table(sample_30$xtc_ooit) |> prop.table()
+table(steekproef_30$xtc_ooit) |> prop.table()
 ```
 
 We zien dat voor deze steekproef van 30 personen de proportie 0,655 is (65,5%). Dit lijkt dus op de populatie proportie $P$ van 0,685, maar er zit wel een klein verschil tussen (0,685 - 0,655 = 0,030; 3,0% om precies te zijn).
@@ -66,8 +66,8 @@ set.seed(010)
 
 # 10 keer een steekproef van 30 trekken en de proportie xtc-gebruikers berekenen
 proporties_xtc <- replicate(10, {
-  sample_30 <- slice_sample(data_uitgaan, n = 30)
-  mean(sample_30$xtc_ooit == "ja", na.rm = TRUE) # na.rm om eventuele missenden waarden te verwijderen
+  steekproef_30 <- slice_sample(data_uitgaan, n = 30)
+  mean(steekproef_30$xtc_ooit == "ja", na.rm = TRUE) # na.rm om eventuele missenden waarden te verwijderen
 })
 
 # proporties bekijken
@@ -87,8 +87,8 @@ set.seed(010)
 
 # 10.000 keer een steekproef van 30 personen trekken en de proportie xtc-gebruikers berekenen
 proporties_xtc_10k <- replicate(10000, {
-  sample_30 <- slice_sample(data_uitgaan, n = 30)
-  mean(sample_30$xtc_ooit == "ja", na.rm = TRUE) # na.rm om eventuele missenden waarden te verwijderen
+  steekproef_30 <- slice_sample(data_uitgaan, n = 30)
+  mean(steekproef_30$xtc_ooit == "ja", na.rm = TRUE) # na.rm om eventuele missenden waarden te verwijderen
 })
 ```
 
@@ -181,7 +181,7 @@ se_proportie(steekproef_100$xtc_ooit) # 100 respondenten
 se_proportie(data_uitgaan$xtc_ooit) # 350 respondenten (complete dataset)
 ```
 
-Je ziet dus dat de standaardfout steeds kleiner wordt naarmate we een grotere steekproef hebben. Bij 10 respondenten is de standaardfout nog 0,16; bij xxx respondenten is deze 0,02. Dit toont dat, als de assumpties kloppen, meer data meer beter is.
+Je ziet dus dat de standaardfout steeds kleiner wordt naarmate we een grotere steekproef hebben. Bij 10 respondenten is de standaardfout nog 0,16; bij 350 respondenten is deze 0,02. Dit toont dat, als de assumpties kloppen, meer data meer beter is.
 
 ## Assumpties (the mother of all...) {#sec-assumpties}
 
@@ -197,11 +197,11 @@ Helaas komt het in steekproefonderzoek vaak voor dat fouten niet willekeurig zij
 
 Een type **systematische fout** (*systematic error*) is dat je selectie van respondenten niet willekeurig is omdat er een structurele afwijking in zit. Dit kan zijn omdat een bepaalde groep binnen de populatie waar je in geïnteresseerd bent om een specifieke reden niet deelneemt aan onderzoek. Jongeren die een problematische hoeveelheid xtc gebruiken, zullen vaker vermoeid zijn en wellicht mentale problemen hebben. Daardoor zullen ze minder snel meedoen aan surveyonderzoek vanwege een gebrek aan focus of andere prioriteiten. Wanneer deze groep systematisch ondervertegenwoordigd is in je steekproef, zul je de proportie xtc-gebruikers (en ook de frequentie van gebruik) steeds te laag in schatten. Hoe vaak je ook een steekproef afneemt! Het voorkomen van dit soort systematische fouten is erg lastig en vergt goede kennis van de doelpopulatie en goed zicht op het proces van dataverzameling.
 
-Een ander type systematisch fout kan in de vragenlijst zelf zitten. Stel dat die groep problematische en hoog-frequente gebruikers wel meedoet aan je onderzoek, maar in de vragenlijst hun gebruik stelselmatig onderrapporteert. Dat ze in hun antwoorden aangeven minder te gebruiken dan ze daadwerkelijk doen, vanwege sociale wenselijkheid of schaamte. Dan schat je het gebruik nog steeds te laag in.
+Een ander type systematisch fout kan in de vragenlijst zelf zitten. Stel dat die groep problematische en hoog-frequente gebruikers wel meedoet aan je onderzoek, maar in de vragenlijst hun gebruik stelselmatig onderrapporteert. Dat ze in hun antwoorden aangeven minder te gebruiken dan ze daadwerkelijk doen, vanwege sociale wenselijkheid of schaamte. Dan schat je het gebruik nog steeds te laag in. Dan heb je dus een validiteitsprobleem (zie ook problemen 4 en 5 uit de onderwijsgroepen).
 
 ### Willekeurige selectie
 
-Bij het verzamelen van steekproefdata zijn er verder diverse praktische uitdagingen. Het idee van een willekeurig getrokken steekproef (*random sample*) veronderstelt dat je een overzicht heb van je populatie (alle uitgaande jongeren in Nederland tussen de 16 en 35 jaar) en vervolgens potentiële respondenten op willekeurige wijze selecteert. Maar hoe krijg je dat overzicht, het gaat immers om honderdduizenden zo niet miljoenen personen? Je zou bijvoorbeeld kunnen beginnen bij het willekeurig selecteren van plekken in Nederland (steden en dorpen), vervolgens een aantal uitgaansgelegenheden willekeurig selecteren (cafés, kroegen, discotheken, festivals, etc.) en dan op die plekken willekeurig jongeren benaderen om mee te doen aan het onderzoek. Je kunt je voorstellen dat dit laatste al lastig genoeg is: hoe ga je in drukke discotheek willekeurig mensen benaderen? Nog los van het gegeven dat sommige mensen te veel onder invloed zijn om een vragenlijst serieus in te vullen.
+Bij het verzamelen van steekproefdata zijn er verder diverse praktische uitdagingen. Het idee van een willekeurig getrokken steekproef (*random sample*) veronderstelt dat je een overzicht heb van je populatie (alle uitgaande jongeren in Nederland tussen de 16 en 35 jaar) en vervolgens potentiële respondenten op willekeurige wijze selecteert. Maar hoe krijg je dat overzicht, het gaat immers om honderdduizenden zo niet miljoenen personen? Je zou bijvoorbeeld kunnen beginnen bij het willekeurig selecteren van plekken in Nederland (steden en dorpen), vervolgens een aantal uitgaansgelegenheden willekeurig selecteren (cafés, kroegen, discotheken, festivals, etc.) en dan op die plekken willekeurig jongeren benaderen om mee te doen aan het onderzoek. Je kunt je voorstellen dat dit laatste al lastig genoeg is: hoe ga je in drukke discotheek willekeurig mensen benaderen? Nog los van het gegeven dat sommige mensen te veel onder invloed zijn om een vragenlijst serieus in te vullen (betrouwbaarheid! Zie wederom problemen 4 en 5).
 
 In het oorspronkelijke onderzoek ([Het Grote Uitgaansonderzoek](https://www.trimbos.nl/kennisbank/rapport-het-grote-uitgaansonderzoek-2023/)), waar onze dataset op is gebaseerd, is de werving van respondenten via social media gegaan. Het Trimbos instituut heeft via advertenties en een wervingscampagne respondenten geworven via Instagram, Snapchat en Facebook. Hoewel dit geschikte platformen zijn om uitgaande jongeren te bereiken, is de selectie van respondenten allesbehalve willekeurig. In plaats van willekeurig te selecteren uit de populatie is het proces hier eerder andersom: je stuurt een bericht de wereld in om te kijken wie uit de populatie er mee wil doen aan het onderzoek. Ook zal niet iedereen uit de doelpopulatie op deze platformen zitten (mensen zonder social media).
 
