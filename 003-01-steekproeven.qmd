@@ -118,7 +118,7 @@ Hoe komt dat? Stel dat je een steekproef trekt met een selectie personen die op 
 
 Een ander interessant gegeven is dat de steekproevenverdeling naast een gemiddelde zijn eigen standaarddeviatie heeft. Dit is een speciale variant van de standaarddeviatie, en wordt de **standaardfout** genoemd. Deze noteren we als $\sigma_{\hat{p}}$. [^003-01-steekproeven-2] De 'fout' geeft dus eigenlijk aan in hoeverre een steekproefuitkomst (proportie v/d steekproef) afwijkt van de populatieparameter (proportie van de populatie). De standaardfout is belangrijk omdat we deze, zoals we later zullen zien, kunnen gebruiken om te berekenen wat de foutmarge van onze steekproef is met betrekking tot het schatten van de populatieparameter.
 
-[^003-01-steekproeven-2]: goed om te weten: het aantal observaties (respondenten) in de steekproef noteren we met $n$; het aantal eenheden (personen) in de populatie noteren we met $N$
+[^003-01-steekproeven-2]: Goed om te weten: het aantal observaties (respondenten) in de steekproef noteren we met $n$; het aantal eenheden (personen) in de populatie noteren we met $N$
 
 Knoop het dus goed in je oren: *de standaardfout is de standaarddeviatie van de steekproevenverdeling*. Deze noteren we bijvoorbeeld als $\sigma_{\hat{p}}$ voor proporties en $\sigma_{\bar{x}}$ voor gemiddeldes.
 

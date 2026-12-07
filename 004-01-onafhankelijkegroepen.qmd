@@ -37,7 +37,9 @@ Het aantal stappen bij hypothesetoetsing is uitgebreider dan bij het berekenen v
 
 ### 1) Hypothese opstellen {#sec-opstellenhypo}
 
-De eerste stap is dat je jouw verwachting van de uitkomst zo expliciet mogelijk formuleert, dit wordt een **hypothese** genoemd. Hier volgt meteen een hersenkronkel. In statistisch onderzoek toetsen we namelijk niet wat we verwachten, maar juist het tegenovergestelde daarvan! Deze tegenovergestelde verwachting wordt de **nulhypothese** genoemd. Het werken met de nulhypothese vindt zijn oorsprong in het wetenschapsfilosofisch idee dat we aannemen iets nooit helemaal zeker te weten. Het is daarom makkelijker om het onwaarschijnlijke van wat we verwachten (de nulhypothese) te verwerpen, en er dan vanuit gaan dat het waarschijnlijke (onze originele verwachting) 'voorlopig' waar is. Dit staat bekend als het falsificatieprincipe van Karl Popper. *De nulhypothese wordt wel of niet verworpen, dit is in feite het centrale doel van statistisch wetenschappelijk onderzoek*. Bij [hypotheses formuleren](004-02-aspectenhypo.qmd#sec-hypoformuleren) bespreken we ook uitgebreider waar je op moet letten bij het formuleren van een nulhypothese.
+De eerste stap is dat je jouw verwachting van de uitkomst zo expliciet mogelijk formuleert, dit wordt een **hypothese** genoemd. Hier volgt meteen een hersenkronkel. In statistisch onderzoek toetsen we namelijk niet wat we verwachten, maar juist het tegenovergestelde daarvan! Deze tegenovergestelde verwachting wordt de **nulhypothese** genoemd. Het werken met de nulhypothese vindt zijn oorsprong in het wetenschapsfilosofisch idee dat we aannemen iets nooit helemaal zeker te weten. Het is daarom makkelijker om het onwaarschijnlijke van wat we verwachten (de nulhypothese) te verwerpen, en er dan vanuit gaan dat het waarschijnlijke (onze originele verwachting of hypothese) 'voorlopig' waar is.[^004-01-onafhankelijkegroepen-1] Dit staat bekend als het falsificatieprincipe van Karl Popper. *De nulhypothese wordt wel of niet verworpen, dit is in feite het centrale doel van statistisch wetenschappelijk onderzoek*. Bij [hypotheses formuleren](004-02-aspectenhypo.qmd#sec-hypoformuleren) bespreken we ook uitgebreider waar je op moet letten bij het formuleren van een nulhypothese.
+
+[^004-01-onafhankelijkegroepen-1]: In veel statistiekboeken wordt de 'originele hypothese' vaak de 'alternatieve hypothese' genoemd.
 
 Onze verwachting bij dit voorbeeld is dat er een verschil bestaat tussen mannen en vrouwen in hoeveel glazen alcohol ze drinken op een uitgaansdag. We gebruiken vaak statistische notatie om dit expliciet te maken:
 
@@ -63,11 +65,11 @@ Het **significantieniveau** $\alpha$ is de grenswaarde waarbij we een nulhypothe
 
 ### 3) Overschrijdingskans {#sec-overschrijdingskans}
 
-De **overschrijdingskans**, ook wel p-waarde genoemd of simpelweg $p$, speelt een centrale rol in het toetsen van hypotheses.[^004-01-onafhankelijkegroepen-1] Het geeft aan hoe waarschijnlijk het resultaat verkregen uit onze steekproef is (of extremer), aangenomen dat de nulhypothese waar is.[^004-01-onafhankelijkegroepen-2]
+De **overschrijdingskans**, ook wel p-waarde genoemd of simpelweg $p$, speelt een centrale rol in het toetsen van hypotheses.[^004-01-onafhankelijkegroepen-2] Het geeft aan hoe waarschijnlijk het resultaat verkregen uit onze steekproef is (of extremer), aangenomen dat de nulhypothese waar is.[^004-01-onafhankelijkegroepen-3]
 
-[^004-01-onafhankelijkegroepen-1]: Let op dat $p$ hier naar iets heel anders verwijst dan $P$ en $\hat{p}$ uit de vorige hooddstukken. $p$ gaat over de overschrijdingskans terwijl $P$ en $\hat{p}$ gaan over proporties.
+[^004-01-onafhankelijkegroepen-2]: Let op dat $p$ hier naar iets heel anders verwijst dan $P$ en $\hat{p}$ uit de vorige hooddstukken. $p$ gaat over de overschrijdingskans terwijl $P$ en $\hat{p}$ gaan over proporties.
 
-[^004-01-onafhankelijkegroepen-2]: 'Steekproefresultaat' verwijst hier naar de populatieparameter waarin we geïnteresseerd zijn: het gemiddelde verschil tussen mannen en vrouwen in drankconsumptie.
+[^004-01-onafhankelijkegroepen-3]: 'Steekproefresultaat' verwijst hier naar de populatieparameter waarin we geïnteresseerd zijn: het gemiddelde verschil tussen mannen en vrouwen in drankconsumptie.
 
 Je zult inmiddels wel denken: "waar zijn we nu weer aanbeland"?
 
@@ -112,9 +114,9 @@ t.test(glazen_alcohol_uitgaansdag ~ geslacht, # variabelen bepalen
 
 De output van deze toets geeft aardig wat informatie. Voorlopig kijken we alleen naar de p-waarde (p-value), dit is onze overschrijdingskans. Deze bedraagt afgerond dus 0,019. Formeel interpreteren we de p-waarde als volgt:
 
-> de kans op het verkrijgen van een steekproefresultaat minstens zo extreem als het huidige, aangenomen dat de nulhypothese waar is (en alle andere model assumpties).
+> de kans op het verkrijgen van een steekproefresultaat minstens zo extreem als het huidige, aangenomen dat de nulhypothese waar is (en alle andere model assumpties).[^004-01-onafhankelijkegroepen-4]
 
-TOEVOEGEN NOTATIE: $Pr(d|H_0)$
+[^004-01-onafhankelijkegroepen-4]: Dit noteren we statistisch ook wel als: $Pr(d|H_0)$. Dit staat voor de kans (*probability*: $Pr$) op het verkrijgen van bepaalde data $d$ , gegeven $|$ de nulhypothese $H_0$.
 
 Je kunt zien dat die kans in dit voorbeeld klein is (ongeveer 2%).
 
@@ -138,7 +140,7 @@ Om dit verder te verduidelijken, tonen we de grenzen van aantal glazen alcohol w
 
 ![](afbeeldingen/h0_kritieke_grens.png)
 
-Let op dat we onder de nulhypothese zowel een positief (mannen drinken meer dan vrouwen) als negatief (vrouwen drinken meer dan mannen) verschil verwachtten, daarom ligt de grens van significantie in dit geval aan beide kanten van de H~0~-verdeling (zie LATER HOOFDSTUK).
+Let op dat we bij de originele hypothese geen specifieke verwachting hebben over de richting van het verschil. We gaan ervan uit dat er zowel een positief (mannen drinken meer dan vrouwen) als negatief (vrouwen drinken meer dan mannen) verschil zou kunnen zijn, daarom ligt de grens van significantie in dit geval aan beide kanten van de H~0~-verdeling (zie [Aspecten van hypothesetoetsing](004-02-aspectenhypo.qmd)).
 
 ## Wat nog meer...
 
@@ -147,9 +149,9 @@ Hierboven hebben we in een notendop laten zien welke stappen je moet nemen bij h
 - Bij het berekenen van de overschrijdingskans moeten we rekening houden met de grootte van de steekproef. Dit doen we middels de t-verdeling, die wat anders in elkaar zit dan de [normale verdeling](002-03-centrum-en-spreidingsmaten.qmd#sec-normaleverdeling) waar we tot nu toe mee gewerkt hebben.
 - Hypotheses kunnen eenzijdig of tweezijdig worden geformuleerd. Bij eenzijdig hebben we een specifiek idee over de richting van een verband (bijv. mannen drinken meer dan vrouwen), terwijl we bij tweezijdig er alleen vanuit gaan dat er een verschil. Dit bepaalt mede hoe we de toets uitvoeren en interpreteren.
 - Bij een t-toets voor onafhankelijke groepen onderzoeken we hoe twee verschillende groepen (mannen en vrouwen) gemiddeld verschillen op één variabele (aantal glazen alcohol). Daarbij kun je ervan uitgaan dat de varianties gelijk of ongelijk zijn. Bij gelijke varianties is er binnen de groep mannen evenveel variantie (onderlinge verschillen) in drinkgedrag als binnen de groep vrouwen. Stel dat binnen de groep mannen veel meer diversiteit bestaat in lichte en zware drinkers dan bij de vrouwen, dan spreken we van ongelijke varianties. Voor het gemak gaan we in deze cursus steeds uit van ongelijke varianties, maar dit hoeft lang niet altijd zo te zijn.
-- ASSUMPTIE VAN NORMALE VERDELING VOOR BEIDE GROEPEN.
+- Bij deze t-toets gaan we er in principe vanuit dat de scores op de variabele (aantal glazen alcohol) normaald verdeeld zijn voor beide groepen.
 
-De eerste twee punten komen uitgebreider aan bod in LATER HOOFDSTUK.
+We gaan niet uitgebreider in op alle aspecten hier. De eerste twee punten komen uitgebreider aan bod in [Aspecten van hypothesetoetsing](004-02-aspectenhypo.qmd).
 
 ## Beperkingen statistische significantie
 
@@ -161,9 +163,9 @@ Zulke verkeerde interpretaties hebben dezelfde oorsprong, namelijk dat men veron
 
 Een andere veelgemaakte fout is het verwarren van 'statistisch significant' met **praktisch significant**. Praktisch significant betekent dat je een substantieel verschil of verband vindt met inhoudelijke relevantie. Stel dat uit jouw onderzoek blijkt dat mannen twee keer zoveel drinken als vrouwen, bijvoorbeeld gemiddeld 10 vs. 5 glazen alcohol op een uitgaansdag. Dat is een behoorlijk verschil, wat ook gevolgen zal hebben voor wie als probleemdrinker wordt gezien en hoe beleid rondom alcoholpreventie moet worden vormgegeven. Dit is dus een bevinding waarbij de grootte van het verschil er toe doet.
 
-Het kan aan de andere kant ook voorkomen dat je vindt dat er slechts een klein verschil bestaat tussen mannen en vrouwen in drankconsumptie, bijvoorbeeld 10 vs. 9 glazen respectievelijk. Het kan zijn dat je dan alsnog een statistisch significant verschil vaststelt, afhankelijk van de groepsvarianties en het aantal personen in de steekproef.[^004-01-onafhankelijkegroepen-3] Het verschil tussen 10 en 9 glazen is echter klein, waardoor het praktisch gezien bijna verwaarloosbaar is.
+Het kan aan de andere kant ook voorkomen dat je vindt dat er slechts een klein verschil bestaat tussen mannen en vrouwen in drankconsumptie, bijvoorbeeld 10 vs. 9 glazen respectievelijk. Het kan zijn dat je dan alsnog een statistisch significant verschil vaststelt, afhankelijk van de groepsvarianties en het aantal personen in de steekproef.[^004-01-onafhankelijkegroepen-5] Het verschil tussen 10 en 9 glazen is echter klein, waardoor het praktisch gezien bijna verwaarloosbaar is.
 
-[^004-01-onafhankelijkegroepen-3]: Dit komt verder aan bod bij [Aspecten van hypothesetoetsing](004-02-aspectenhypo.qmd).
+[^004-01-onafhankelijkegroepen-5]: Dit komt verder aan bod bij [Aspecten van hypothesetoetsing](004-02-aspectenhypo.qmd).
 
 In de onderzoekspraktijk zul je vaker vinden dat er wel een bepaald verschil is, maar dat de substantiële betekenis hiervan niet meteen duidelijk is. In het voorbeeld op deze pagina is het gevonden gemiddelde verschil 2,7 glazen. Is dit veel of weinig? Dat is gedeeltelijk een subjectieve opvatting. In de sociale wetenschappen zijn er geen vastomlijnde regels van wanneer iets praktisch significant is, dat hangt af van de context. Meestal bepaal je de praktische relevantie aan de hand van logisch redeneren en afvragen waarom deze bevinding relevant is. Als je bijvoorbeeld gaat autorijden, kunnen 2-3 glazen een groot verschil maken. Voor een avond stappen waarin sowieso heel veel gedronken wordt, heeft een verschil van 2-3 glazen wellicht minder effect op de totale mate van intoxicatie. Context doet er dus toe.
 
