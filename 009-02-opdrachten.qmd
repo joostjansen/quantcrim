@@ -4,6 +4,9 @@ format: html
 resources:
   - data/data_uitgaan.rds
   - opdrachten/Practicumopdracht_1.Rmd
+  - opdrachten/Practicumopdracht_1_(met antwoorden).Rmd
+  - opdrachten/Practicumopdracht_1_-met-antwoorden-.html
+  - opdrachten/Practicumopdracht_1_-met-antwoorden-.pdf
 ---
 
 ## Dataset
@@ -15,4 +18,6 @@ Download: [dataset](data/data_uitgaan.rds){download="data_uitgaan.rds"}
 ### Practicum 1
 
 Download: [Practicumopdracht 1](opdrachten/Practicumopdracht_1.Rmd){download="Practicumopdracht_1.Rmd"}
-
+Download: [Practicumopdracht 1 antwoordmodel (pdf)](opdrachten/Practicumopdracht_1_-met-antwoorden-.pdf){download="Practicumopdracht_1_-met-antwoorden-.pdf"}
+Download: [Practicumopdracht 1 antwoordmodel (html)](opdrachten/Practicumopdracht_1_-met-antwoorden-.html){download="Practicumopdracht_1_-met-antwoorden-.html"}
+Download: [Practicumopdracht 1 antwoordmodel (Rmd)](opdrachten/Practicumopdracht_1_(met antwoorden).Rmd){download="Practicumopdracht_1_(met antwoorden).Rmd"}
