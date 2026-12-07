@@ -152,8 +152,8 @@ Hopelijk heb je inmiddels een beetje feeling gekregen voor betrouwbaarheidsinter
 We gaan nu kijken hoe de grootte van de steekproef hier van invloed is (zie ook het deel over de [standaardfout](003-01-steekproeven.qmd#sec-standaardfout)). We trekken nu geen steekproef van 30 personen, maar één van 10 en één van 100 personen. Eerst schrijven we even een functie om het 95%-bhi automatisch te berekenen, zodat we niet alles weer stap voor stap hoeven te berekenen.
 
 ```{r}
-# functie schrijven voor 95%-bhi
-bhi_95 <- function(p, n) {
+# functie schrijven voor berekenen 95%-bhi proportie 
+prop_bhi_95 <- function(p, n) {
   p + c(-1, 1) * 1.96 * sqrt(p * (1 - p) / n)
 }
 ```
@@ -164,34 +164,34 @@ We trekken twee steekproeven van respectievelijk 10 en 100 personen, en berekene
 set.seed(42)
 
 # steekproeven trekken van 10 en 100 personen
-sample_10 <- slice_sample(data_uitgaan, n = 10)
-sample_100 <- slice_sample(data_uitgaan, n = 100)
+steekproef_10 <- slice_sample(data_uitgaan, n = 10)
+steekproef_100 <- slice_sample(data_uitgaan, n = 100)
 
 # proportie xtc-gebruikers berekenen
-table(sample_10$xtc_ooit) |> prop.table() # 10 personen
-table(sample_100$xtc_ooit) |> prop.table() # 100 personen
+table(steekproef_10$xtc_ooit) |> prop.table() # 10 personen
+table(steekproef_100$xtc_ooit) |> prop.table() # 100 personen
 ```
 
 De proportie voor de steekproef met 10 personen bedraagt 0,700 en die voor 100 personen is 0,582. Nu berekenen we het 95%-bhi voor beide steekproeven.
 
 ```{r}
 # 95%-bhi berekenen voor beide steekproeven
-bhi_95(0.7, 10) # 10 personen
-bhi_95(0.582, 100) # 100 personen
+prop_bhi_95(p = 0.700, n = 10) # 10 personen
+prop_bhi_95(p = 0.582, n = 100) # 100 personen
 ```
 
 Je ziet grote verschillen tussen deze betrouwbaarheidsintervallen. De steekproef van 10 personen heeft een 95%-bhi tussen $[0,416; 0,984]$. Dit is een heel breed interval. De populatieproportie van 0,685 valt er wel binnen, maar dit zal sowieso in 95% van de steekproeven het geval zijn. Op basis van het interval zelf kunnen we niet veel zeggen over de mogelijke populatieproportie xtc-gebruikers. Dit zou alles tussen de 41,6% en 98,4% kunnen zijn.
 
-Het 95%-bhi van de steekproef met 100 personen is daarentegen veel smaller: $[0,485; 0,679]$. Afgaande op dit interval, zou je stellen dat in 95% van de herhaalde steekproeven de proportie xtc-gebruikers in de populatie tussen de 48,5% en 67,9% ligt. Dit is nog steeds een redelijk breed interval, maar wel al nauwkeuriger dan wat we eerder hebben gezien. Toevallig valt de populatieproportie (0,685) buiten dit interval, we hebben dus een 5% misser hier!
+Het 95%-bhi van de steekproef met 100 personen is daarentegen veel smaller: $[0,485; 0,679]$. Afgaande op dit interval, zou je stellen dat in 95% van de herhaalde steekproeven de proportie xtc-gebruikers in de populatie tussen de 48,5% en 67,9% ligt. Dit is nog steeds een redelijk breed interval, maar wel al nauwkeuriger dan wat we eerder hebben gezien. Toevallig valt de populatieproportie (0,685) buiten dit interval, we hebben dus een 5% misser hier! Hier komen we later op terug bij [type-I en type-II fouten](004-02-aspectenhypo.qmd#sec-type-I-II) op terug.
 
-We kunnen het voorbeeld van proportie xtc-gebruikers nu full circle afsluiten. We hebben de hele tijd voor didactische redenen aangenomen dat $P=0,685$ , de proportie uit de dataset. We laten nu het idee los dat we de populatieparameter zouden kennen, en schatten wat deze mogelijk zou kunnen zijn op basis van de hele dataset. Nu is $\hat{p}=0,685$. Herinner dat we xxx respondenten hebben in de dataset.
+We kunnen het voorbeeld van proportie xtc-gebruikers nu full circle afsluiten. We hebben de hele tijd voor didactische redenen aangenomen dat $P=0,685$ , de proportie uit de dataset. We laten nu het idee los dat we de populatieparameter zouden kennen, en schatten wat deze mogelijk zou kunnen zijn op basis van de hele dataset. Nu is $\hat{p}=0,685$. Herinner dat we 350 respondenten hebben in de dataset.
 
 ```{r}
 # berekenen 95%-bhi voor de complete steekproef
-bhi_95(0.685, 350)
+prop_bhi_95(p = 0.685, n = 350)
 ```
 
-Onze schatting is dat we met 95% van de gevallen kunnen zeggen dat de proportie xtc-gebruikers in de populatie uitgaande jongeren tussen 0,636 en 0,737 ligt, bij herhaalde steekproeven van xxx personen. Dus ergens tussen de 63,3% en 73,7%. Dat komt al aardig in de buurt van een vrij precies resultaat!
+Onze schatting is dat we met 95% van de gevallen kunnen zeggen dat de proportie xtc-gebruikers in de populatie uitgaande jongeren tussen 0,636 en 0,737 ligt, bij herhaalde steekproeven van 350 personen. Dus ergens tussen de 63,3% en 73,7%. Dat komt al aardig in de buurt van een vrij precies resultaat!
 
 ## Betrouwbaarheidsinterval voor gemiddeldes
 
@@ -217,7 +217,7 @@ mean(data_uitgaan$glazen_alcohol_uitgaansdag, na.rm = TRUE)
 sd(data_uitgaan$glazen_alcohol_uitgaansdag, na.rm = TRUE)
 ```
 
-Het gemiddelde is $10,7$ en de standaarddeviatie $5,8$. We weten al dat het aantal respondenten xxx is. Dan hebben we alle gegevens om een 95%-bhi te berekenen. Dit doen we als volgt:
+Het gemiddelde is $10,7$ en de standaarddeviatie $5,8$. We weten al dat het aantal respondenten 350 is. Dan hebben we alle gegevens om een 95%-bhi te berekenen. Dit doen we als volgt:
 
 $$ bhi = \bar{x} \pm z\times(\frac{s}{\sqrt{n}}) =10,7 \pm 1,96\times(\frac{5,8}{\sqrt{350}})  $$
 
