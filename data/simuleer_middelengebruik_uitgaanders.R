@@ -1179,6 +1179,15 @@ drugs$baan_aantal_uren_cat2 <- recode_values(drugs$baan_aantal_uren,
                                                    13:35 ~ "13-35 uur",
                                                    36:48 ~ "36-48 uur",
                                                    NA    ~ NA)
+# hercoderen van stedelijkheid
+drugs$stedelijkheid_2cat2 <- 
+  recode_values(drugs$stedelijkheid,
+                "zeer sterk stedelijk" ~ "(zeer) sterk stedelijk",
+                "sterk stedelijk"      ~ "(zeer) sterk stedelijk",
+                "matig stedelijk"      ~ "niet-matig stedelijk",
+                "weinig stedelijk"     ~ "niet-matig stedelijk",
+                "niet stedelijk"       ~ "niet-matig stedelijk",
+                NA                     ~  NA)
 
 ## 17. Opslaan ----------------------------------------------------------------
 # Wordt weggeschreven naar een 'data/' submap van de werkmap; deze wordt
