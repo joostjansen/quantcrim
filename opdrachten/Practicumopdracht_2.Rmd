@@ -104,7 +104,7 @@ De lijn loopt schuinrechts naar boven. Dit duidt op een positieve relatie: respo
 Maak nu eenzelfde soort spreidingsdiagram voor `glazen_alcohol_uitgaansdag` en `gevoelstemperatuur_alcohol`, inclusief de jitter en regressielijn. Zorg ook dat de achtergrond, labels en titel passend zijn. Kijk eventueel naar hoe je dat hebt geleerd in de vorige practicumopdracht. Beschrijf daarna de relatie tussen deze variabelen. Verwijs concreet naar wat je ziet in de figuur.
 
 ```{r}
-# spreidingsdiagram van aantal glazen alcool en gevoelstemperatuur alcohol
+# spreidingsdiagram van aantal glazen alcohol en gevoelstemperatuur alcohol
 
 ```
 
