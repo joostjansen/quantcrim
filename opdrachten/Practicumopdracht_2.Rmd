@@ -1,0 +1,536 @@
+---
+title: "Practicumopdracht 2"
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+opts_chunk$set(error = TRUE) # zodat knitten doorgaat in geval van fouten
+```
+
+## Feedbackpunten practicumopdracht 1
+
+### Algemeen
+
+Lees goed en geef op alle vragen antwoord met uitleg waar nodig. Schrijf in volzinnen.
+
+Vergeet niet alle codeblokken te runnen, ook voor de voorbeelden. Als iets tussendoor niet is gerund, werken de codes erna niet allemaal.
+
+Als je een error krijgt, kijk dan wat daarin staat. Soms kun je daar al makkelijk uit halen waar de fout zit.
+
+### Databestand inlezen
+
+Let op de `\` veranderen in `/` bij Windows besturingssysteem.
+
+Als je overal errors ziet in je html komt het omdat het bestand niet goed is ingelezen in R via het codeblok.
+
+### Meetniveaus
+
+Temperatuur is normaal een interval variabele (kan ook onder 0 zijn). Omdat het in deze dataset gaat om *gevoels*temperatuur, waarbij expliciet wordt aangegeven dat de score van 0 tot 100 loopt, spreken we van een ratio variabele.
+
+## Introductie
+
+Welkom bij het tweede kwantitatieve practicum van M&T I. In dit practicum ga je verder oefenen met variabelen bewerken, dataframes prepareren, visualiseren en betrouwbaarheidsintervallen berekenen. We zullen deels de stof van vorige week herhalen en ook de nieuwe stof van deze week behandelen. Het is daarom handig de opdracht van vorige week (Practicumopdracht 1) erbij te houden, want niet alle gedetailleerde instructies zullen deze week herhaald worden.
+
+Als je nog niet in *Visual* mode werkt, klik dan eerst linksboven in jouw scherm op Visual in plaats van Source. Dit werkt een stuk makkelijker.
+
+Zorg dat je de relevante stof in het [quantcrim handboek](https://joostjansen.github.io/quantcrim/) hebt bestudeerd. Run steeds de code in de blokken met voorbeeldcode. Typ verder zelf de code in de blokken als jij aan de beurt bent (niet kopiëren en plakken!) en geef antwoorden waar dit wordt gevraagd.
+
+Het is de bedoeling dat je volledige en uitgeschreven antwoorden formuleert op vragen. Bijvoorbeeld: "Het percentage respondenten met een hoge opleiding is xx%". En niet: "Hoog opleiding xx%". Verwijs ook steeds naar concrete statistieken bij het interpreteren, bijvoorbeeld: "Het gemiddelde van groep 1 is xx en is daarmee hoger dan het gemiddelde xx van groep 2".
+
+Je mag samenwerken aan de opdracht, maar je moet je eigen antwoorden formuleren en authentiek werk inleveren. Opdrachten die identiek zijn aan andere, worden gezien als **fraude**.
+
+Vergeet niet je opdracht in te leveren als je klaar bent.
+
+## Data laden
+
+Aan het begin van een analyse moeten we altijd als eerste de relevante packages laden. Die staan hieronder. Vergeet dus niet deze code te runnen.
+
+```{r}
+# laden packages
+library(tidyverse)
+library(modeest)
+library(plotrix)
+library(rmarkdown)
+```
+
+De volgende stap is wederom de dataset te laden die we gebruiken voor onze analyses. Deze kun je opnieuw downloaden via [Opdrachten](https://joostjansen.github.io/quantcrim/009-02-opdrachten.html) (het bestand [data_uitgaan.rds]{.underline}). Sla deze dataset op in je Bureaublad.
+
+Laad net als vorige week de dataset. Het is een vereiste dat je dit via onderstaande codeblok doet. Zie daarvoor de instructies in Practicumopdracht 1. Je moet de code zo aanpassen dat je de data kan laden vanuit je eigen Bureaublad.
+
+```{r}
+# laden data
+data_uitgaan <- read_rds("Jouw_pad_hier/data_uitgaan.rds")
+```
+
+## Kwanti vs. kwanti
+
+We hebben in het vorige practicum geoefend met het onderzoeken van relaties tussen twee kwalitatieve variabelen, en een kwalitatieve en kwantitatieve variabele. Nu gaan we kijken naar de relatie tussen twee kwantitatieve variabelen, namelijk hoeveel glazen alcohol men drinkt op een uitgaansdag (`glazen_alcohol_uitgaansdag`) en de gevoelstemperatuur t.a.v. alcohol (`gevoelstemperatuur_alcohol`). Daardoor krijgen we een idee over hoe het drinkgedrag van respondenten samenhangt met hoe ze denken over alcohol als drug.
+
+### Spreidingsdiagram
+
+Als voorbeeld nemen we eenzelfde relatie tussen hoeveel respondenten roken op een uitgaansdag (`sigaretten_uitgaansdag`) en de gevoelstemperatuur over tabak (`gevoelstemperatuur_tabak`). We onderzoeken de relatie middels een spreidingsdiagram. Daarvoor kunnen we `ggplot()` en gelieerde functies gebruiken. We moeten net als bij de doosdiagram van vorige week de `x = ...` en `y = ...` specificeren. We gebruiken voor een spreidingsdiagram de functie `geom_point()` omdat we de datapunten, in dit geval hoe respondenten scoren op x en y, visualiseren. Dit wordt ook wel een puntenwolk genoemd. Verder voegen we alvast de bekende functies (`theme_bw()`, `xlab()`, etc.) toe om de figuur netter te maken. Je kunt de warning over missende waarden hier negeren.
+
+```{r}
+# spreidingsdiagram van aantal sigaretten en gevoelstemperatuur tabak
+ggplot(data_uitgaan, 
+       aes(x = sigaretten_uitgaansdag, y = gevoelstemperatuur_tabak)) +
+  geom_point() +
+  theme_bw() +
+  xlab("Aantal sigaretten") +
+  ylab("Gevoelstemperatuur tabak") +
+  ggtitle("Relatie tussen aantal sigaretten en gevoelstemperatuur")
+```
+
+We zien in de figuur al een patroon tussen aantal sigaretten en gevoelstemperatuur tabak. Ten eerste bevinden veel observaties zich aan de linkerkant van de figuur. Dit komt omdat de meeste respondenten tussen de 1 tot 10 sigaretten roken op een uitgaansdag, en een kleiner deel dat meer doet met uitschieters naar 50 of meer sigaretten. Het lijkt zo te zijn dat respondenten die meer roken over het algemeen ook positiever zijn over tabak. De datapunten in het midden en rechts zitten vaak hoger.
+
+We maken nu twee aanpassingen die ook in het quantcrim boek zijn beschreven. We voegen ten eerste `position="jitter"` toe bij `geom_point()`, dit zorgt ervoor dat de datapunten meer verspreid worden en de variantie per x-waarde daarmee wat beter zichtbaar. Ten tweede voegen we `stat_smooth(method = loess, se = FALSE)` toe. Hiermee krijgen we een regressielijn die aangeeft in hoeverre er een lineaire relatie is tussen de twee variabelen. De exacte betekenis van laatstgenoemde code hoef je overigens niet te kennen.
+
+```{r}
+# spreidingsdiagram van aantal sigaretten en gevoelstemperatuur tabak
+ggplot(data_uitgaan, 
+       aes(x = sigaretten_uitgaansdag, y = gevoelstemperatuur_tabak)) +
+  geom_point(position = "jitter") +
+  theme_bw() +
+  xlab("Aantal sigaretten") +
+  ylab("Gevoelstemperatuur tabak") +
+  ggtitle("Relatie tussen aantal sigaretten en gevoelstemperatuur") +
+  stat_smooth(method = loess, se = FALSE)
+```
+
+De lijn loopt schuinrechts naar boven. Dit duidt op een positieve relatie: respondenten die meer roken zijn over het algemeen ook positiever over tabak.
+
+(Let op dat dit over de 'gemiddelde' of algemene tendens gaat. Er zijn ook respondenten die relatief veel roken maar een lage score hebben op gevoelstemperatuur. Over dit verschil tussen aggregaat niveau en individuen komen we later terug bij het hoofdstuk over [correlatie](https://joostjansen.github.io/quantcrim/005-03-correlatie.html))
+
+Maak nu eenzelfde soort spreidingsdiagram voor `glazen_alcohol_uitgaansdag` en `gevoelstemperatuur_alcohol`, inclusief de jitter en regressielijn. Zorg ook dat de achtergrond, labels en titel passend zijn. Kijk eventueel naar hoe je dat hebt geleerd in de vorige practicumopdracht. Beschrijf daarna de relatie tussen deze variabelen. Verwijs concreet naar wat je ziet in de figuur.
+
+```{r}
+# spreidingsdiagram van aantal glazen alcool en gevoelstemperatuur alcohol
+
+```
+
+> [Jouw antwoord hier]
+
+## Gestapelde staafdiagram 2.0
+
+We gaan nu, net als vorige week, een gestapelde staafdiagram maken. Deze keer ga je echter ook zelf leren hoe je een dataframe moet prepareren voor een visualisatie (in de vorige practicumopdracht werd dat nog voor jou gedaan). Daarnaast gaan we ook weer oefenen met het hercoderen van een variabele. We gaan de relatie tussen het aantal uren dat respondenten werken per week voor een betaalde baan (`baan_aantal_uren)` en `bezoek_bar_4wk` onderzoeken. Deze laatste variabele meet of respondenten in de laatste vier weken naar een bar, café of kroeg zijn geweest (ja/nee).
+
+Om deze visualisatie te maken, doorlopen we de volgende stappen:
+
+- We hercoderen `baan_aantal_uren` naar een variabele met drie categorieën
+- We bekijken een kruistabel met aantallen en proporties
+- We maken een dataframe `uren_bezoek_bar` met de aantallen en proporties
+- We visualiseren de relatie in een staafdiagram
+
+Als voorbeeld nemen we de relatie tussen `leeftijd` en `bezoek_club_4wk`. Deze laatste variabele is vergelijkbaar met `bezoek_bar_4wk`, maar meet dan of mensen naar een club of discotheek zijn geweest in de laatste vier weken (ja/nee).
+
+### Meetniveaus
+
+Voordat we beginnen met de stappen, geef eerst aan wat het meetniveau is van `baan_aantal_uren` en `bezoek_bar_4wk` met een korte toelichting.
+
+> `baan_aantal_uren`: [Jouw antwoord hier]
+>
+> `bezoek_bar_4wk`: [Jouw antwoord hier]
+
+### Hercoderen variabele
+
+We gaan eerst `leeftijd` hercoderen naar 4 categorieën: "16-20 jaar", "21-25 jaar", "26-30 jaar" en "31-35 jaar". Dit staat ook beschreven in [quantcrim](https://joostjansen.github.io/quantcrim/002-02-meetniveaus-visualisaties.html#sec-meetniveaubepalen). We maken hier dus van een kwantitatieve variabele een kwalitatieve variabele. Dit werkt iets anders dan vorige week, waar we de categorieën van een kwalitatieve variabele hebben gehercodeerd.
+
+Het principe is grotendeels hetzelfde. We gebruiken `recode_values()` en geven aan wat de originele variabele (`leeftijd`) is en wat de naam van de nieuwe variabele moet worden (`leeftijd_cat`; leeftijd in categorieën). We geven vervolgens aan de linkerkant van het `~`-teken aan wat het bereik is van de originele kwantitatieve variabele, en aan de rechterkant wat de kwalitatieve categorie wordt. Bijvoorbeeld, alle leeftijden van 16 t/m 20 (`16:20`) veranderen we (`~`) in een kwalitatieve categorie (`16-20 jaar`). Dit herhalen voor elke leeftijdscategorie die moet worden gemaakt.
+
+De reden dat we `leeftijd` hercoderen is zodat we later per leeftijdscategorie het clubbezoek kunnen bekijken. Hieronder staat de hele code om leeftijd te hercoderen uitgewerkt. We coderen ook standaard eventuele `NAs` mee.
+
+```{r}
+# hercoderen variabele leeftijd (van numeriek naar categorieën)
+data_uitgaan$leeftijd_cat <- recode_values(data_uitgaan$leeftijd,
+                                           16:20 ~ "16-20 jaar",
+                                           21:25 ~ "21-25 jaar",
+                                           26:30 ~ "26-30 jaar",
+                                           31:35 ~ "31-35 jaar",
+                                           NA    ~ NA)
+```
+
+Een handig trucje om te checken of het hercoderen goed is gegaan, is om een kruistabel tussen de originele (`leeftijd`) en nieuwe variabele (`leeftijd_cat`) te maken.
+
+```{r}
+# kruistabel tussen leeftijd en leeftijd_cat
+table(data_uitgaan$leeftijd, data_uitgaan$leeftijd_cat, useNA = "always")
+```
+
+Je ziet hierboven dat alle respondenten die op `leeftijd` 16, 17, ... 20 scoren, in de kolom van `"16-20 jaar"` zitten op `leeftijd_cat`. Dit klopt ook voor de andere kolommen. (er zijn verder geen missende waarden).
+
+We gaan nu de variabele `baan_aantal_uren` hercoderen. Vraag voor deze variabele eerst een aantal centrum- en spreidingsmaten op via `summary()`.
+
+```{r}
+# centrum- en spreidingsmaten van baan_aantal_uren
+
+```
+
+Je ziet bijvoorbeeld dat het minimaal gewerkte aantal uren 3 is, het maximum 48 en het gemiddelde 30.
+
+Maak nu een nieuwe variabele `baan_aantal_uren_cat` aan met drie categorieën: "0-12 uur", "13-35 uur" en "36-48 uur". Je kunt op basis van het voorbeeld bij het hercoderen van `leeftijd` afleiden hoe je dit moet doen. Vergeet niet de `NAs` ook te coderen. Vraag vervolgens een kruistabel op tussen `baan_aantal_uren` en `baan_aantal_uren_cat`, inclusief NAs.
+
+```{r}
+# hercoderen van variabele baan_aantal_uren
+
+```
+
+```{r}
+# kruistabel tussen baan_aantal_uren en baan_aantal_uren_cat
+
+```
+
+Leg uit waaraan je kan zien of het hercoderen gelukt is.
+
+> [Jouw antwoord hier]
+
+### Kruistabellen {#sec-kruistabel}
+
+Om snel inzicht te krijgen in een relatie tussen twee kwalitatieve variabelen, kunnen we kruistabellen maken (zoals we ook in het vorige practicum hebben gedaan). Hieronder staat de code voor een kruistabel met aantallen (inclusief NAs) en kolomproporties (exclusief NAs). Dit doen we uiteraard voor ons voorbeeld m.b.t. de relatie tussen `leeftijd_cat` (in de kolommen) en `bezoek_club_4wk` (in de rijen).
+
+```{r}
+# kruistabel met aantallen tussen leeftijd_cat en bezoek_club_4wk
+table(data_uitgaan$bezoek_club_4wk, data_uitgaan$leeftijd_cat,
+      useNA = "always")
+```
+
+```{r}
+# kruistabel met kolomproporties tussen leeftijd_cat en bezoek_club_4wk
+table(data_uitgaan$bezoek_club_4wk, data_uitgaan$leeftijd_cat) |> prop.table(2)
+```
+
+De kolomproporties tonen dat het clubbezoek kan verschillen tussen leeftijdsgroepen. Zo gaat de jongste categorie (16-20 jaar) het minst naar een club of discotheek (27,0%) terwijl de oudste categorie het vaakst gaat (46,7%). Jongeren tussen 21-25 jaar gaan daarna het vaakst (36,2%). Oudere uitgaanders lijken dus relatief meer te gaan, al verschilt het van categorie tot categorie.
+
+Maak nu ook de kruistabellen tussen `bezoek_bar_4wk` (rijen) en `baan_aantal_uren_cat` (kolommen). Als het hercoderen eerder niet is gelukt, kun je de variabele `baan_aantal_uren_cat2` gebruiken. Deze zit al in de dataset. Je hoeft de relatie tussen `bezoek_bar_4wk` en `baan_aantal_uren_cat` nog niet te beschrijven.
+
+```{r}
+# kruistabel met aantallen tussen bezoek_bar_4wk en baan_aantal_uren_cat 
+
+```
+
+```{r}
+# kruistabel met kolomproporties tussen bezoek_bar_4wk en baan_aantal_uren_cat
+
+```
+
+### Dataframe maken
+
+`ggplot()` berekent niet automatisch de proporties (of andere statistische maten) tussen twee kwalitatieve variabelen. Daarom moeten we dat eerst zelf doen middels het aanmaken van een dataframe waarin deze proporties worden vastgelegd. Dit is vergelijkbaar met maken van een kruistabel en dit opslaan in een dataframe. Meer achtergrond hierover kun je [hier](https://r-graphics.org/RECIPE-DATAPREP-SUMMARIZE.html) vinden (niet verplicht hoor).
+
+We kijken eerst naar hoe we dit doen voor de relatie tussen `leeftijd_cat` en `bezoek_club_4wk`.
+
+Voor de visualisatie maken we een apart dataframe getiteld `leeftijd_bezoek_club`. Hierin slaan we dus de kolomproporties op die we zelf berekenen.
+
+We gebruiken de functie `summarise()`. Zoals de naam al zegt, gebruik je deze functie om data samen te vatten om bijvoorbeeld een gemiddelde, proportie of percentage te berekenen.
+
+Met de functie `n()` zeggen we tegen R: tel het aantal respondenten per categorie van de aangegeven variabelen (`leeftijd_cat` en `bezoek_club_4wk`).
+
+Daarvoor moeten we de data eerst 'groeperen' op deze variabelen met de functie `group_by()`, dan weet R voor welke combinatie van categorieën we de proporties willen berekenen. Het aantal respondenten per categorie-combinatie slaan we op in de variabele `aantal`.
+
+Dit staat in onderstaande code. We voegen meteen `View()` toe zodat je het resulterende dataframe `leeftijd_bezoek_club` kunt bekijken. We gebruiken de `|>`-operator om stap voor stap aan te geven wat we willen doen.
+
+```{r}
+# dataframe maken van relatie leeftijd_cat en bezoek_club_4wk
+leeftijd_bezoek_club <- data_uitgaan |>
+  group_by(leeftijd_cat, bezoek_club_4wk) |>
+  summarise(aantal = n())
+
+View(leeftijd_bezoek_club)
+```
+
+Je ziet in het dataframe `leeftijd_bezoek_club` drie kolommen: `leeftijd_cat`, `bezoek_club_4wk` en `aantal`. Je hebt nu een dataframe waarin elke unieke waarde van `leeftijd_cat` en `bezoek_club_4wk` staat, en het aantal respondenten dat deze combinatie van waardes heeft (in de kolom `aantal`). De eerste regel toont bijvoorbeeld dat er 65 respondenten zijn in de categorie "16-20 jaar" die geen club of discotheek hebben bezocht in de laatste vier weken. Vergelijk dit dataframe met de [kruistabel](#sec-kruistabel) die we eerder hebben gemaakt. Deze vorm van data presenteren noemen ook wel *tidy data* (lees daarover eventueel meer [hier](https://tidyr.tidyverse.org/articles/tidy-data.html)).
+
+Er zijn nu nog twee dingen die we moeten doen.
+
+Ten eerste zie je dat er ook rijen zijn waarin de aantallen voor `NAs` zijn berekend. Hier zijn we niet zo in geïnteresseerd. Deze halen we weg middels de functie `filter()`.
+
+`!is.na(leeftijd_cat) & !is.na(bezoek_club_4wk)` zegt: behoud alle rijen met `leeftijd_cat` en `bezoek_club_4wk` die geen `NAs` bevatten. `!is.na()` betekent: is niet missend.
+
+We verwijderen de missende waarden *voorafgaand* aan het berekenen van de aantallen. Vandaar dat we het toevoegen onder de regel `group_by(leeftijd_cat, bezoek_club_4wk)`.
+
+```{r}
+# dataframe maken van relatie leeftijd_cat en bezoek_club_4wk
+leeftijd_bezoek_club <- data_uitgaan |>
+  group_by(leeftijd_cat, bezoek_club_4wk) |>
+  filter(!is.na(leeftijd_cat) & !is.na(bezoek_club_4wk)) |>
+  summarise(aantal = n())
+
+View(leeftijd_bezoek_club)
+```
+
+Je ziet nu dat in `leeftijd_bezoek_club` de rijen met `NAs` zijn verwijderd.
+
+Als laatste maken we een nieuwe variabele `proportie` aan. Hiervoor moeten we de proportie berekenen. Dit kan vrij eenvoudig via `aantal/sum(aantal)`. Omdat de data al gegroepeerd zijn, weet R dat de som (de functie `sum()`) moet worden genomen over alle rijen van de eerste variabele `leeftijd_cat`. Met de functie `mutate()` kan een nieuwe variabele worden aangemaakt binnen deze manier van werken.
+
+```{r}
+# dataframe maken van relatie leeftijd_cat en bezoek_club_4wk
+leeftijd_bezoek_club <- data_uitgaan |>
+  group_by(leeftijd_cat, bezoek_club_4wk) |>
+  filter(!is.na(leeftijd_cat) & !is.na(bezoek_club_4wk)) |>
+  summarise(aantal = n()) |>
+  mutate(proportie = aantal/sum(aantal))
+
+View(leeftijd_bezoek_club)
+```
+
+Je ziet dat nu een variabele (a.k.a. kolom) die `proportie` heet, is toegevoegd aan het dataframe. Wat R heeft gedaan voor bijvoorbeeld de eerste rij, is `aantal` genomen (65) en dit gedeeld door de som van alle 16-20 jarigen (65+24). Daardoor krijg je de `proportie` van deze leeftijdscategorie die geen club heeft bezocht: $65/(65+24)=0,730$.
+
+Maak nu zelf een dataframe voor de variabelen `baan_aantal_uren_cat` en `bezoek_bar_4wk`. Noem het dataframe `baan_uren_bezoek_bar`. Includeer alle stappen zoals hierboven beschreven. Check of jouw dataframe vergelijkbaar is met het voorbeeld hierboven middels `View()`. Typ de code hieronder.
+
+(Je kunt `baan_aantal_uren_cat2` gebruiken als het hercoderen van `baan_aantal_uren_cat` eerder niet is gelukt)
+
+```{r}
+# dataframe maken van relatie baan_aantal_uren_cat en bezoek_bar_4wk
+
+```
+
+### Visualisatie
+
+We gaan nu als laatste stap de data van `leeftijd_bezoek_club` visualiseren. Daarvoor gebruiken we de inmiddels bekende functies binnen `ggplot2` (de naam van het package). Omdat we hier met een iets meer complexe figuur te maken hebben, moeten we wel nog een aantal dingen toevoegen t.o.v. wat we eerder hebben gedaan in het eerste practicum.
+
+Ten eerste willen we op de x-as `leeftijd_cat` plotten tegen de `proportie` van clubbezoek. We moeten die proporties wel linken aan welke categorie van `bezoek_club_4wk` het betreft (ja/nee). Dit doen we door naast `x = leeftijd_cat` en `y = proportie` ook `fill = bezoek_club_4wk` toe te voegen aan `aes()`. Daardoor weet R als het ware hoe de staven moeten worden 'gevuld'.
+
+Omdat we verder met een andere datastructuur werken (samengevatte/tidy data `leeftijd_bezoek_club` i.p.v. oorspronkelijke data `data_uitgaan`), moeten we hier `geom_col()` gebruiken i.p.v. `geom_bar()` zoals bij een simpele staafdiagram.
+
+Dit staat in de code hieronder.
+
+```{r}
+# staafdiagram maken voor relatie leeftijdscategorieen en clubbezoek 
+ggplot(leeftijd_bezoek_club, 
+       aes(x = leeftijd_cat, y = proportie, fill = bezoek_club_4wk)) +
+  geom_col() + 
+  theme_bw() +
+  ylab("Proportie clubbezoek") +
+  xlab("Leeftijdscategorie") +
+  ggtitle("Staafdiagram van relatie tussen leeftijdscategorieën en clubbezoek")
+```
+
+(haal de code `, fill = bezoek_club_4wk` eens weg en run het codeblok opnieuw. Bedenk voor jezelf waarom je nu dit verschil ziet)
+
+De staafdiagram toont duidelijk wat we eerder al zagen bij de kruistabel. Het clubbezoek verschilt tussen ongeveer 27% en 47% per leeftijdscategorie, waarbij de oudste categorie het vaakst gaat en de jongste het minst.
+
+Als laatste *finetuning* kunnen we nog de titel van de legenda aanpassen, deze draagt nu de naam van de variabele `bezoek_club_4wk`. Dit veranderen we door weer een laag toe te voegen middels de functie `labs()`. Omdat we hier `fill` gebruiken om de categorieën binnen de staven te identificeren, moeten we de code schrijven als `labs(fill = "Bezoek van een club of disco")`.
+
+```{r}
+# staafdiagram maken voor relatie leeftijdscategorieen en clubbezoek 
+ggplot(leeftijd_bezoek_club, 
+       aes(x = leeftijd_cat, y = proportie, fill = bezoek_club_4wk)) +
+  geom_col() + 
+  theme_bw() +
+  ylab("Proportie clubbezoek") +
+  xlab("Leeftijdscategorie") +
+  ggtitle("Staafdiagram van relatie tussen leeftijdscategorieën en clubbezoek") +
+  labs(fill = "Bezoek van een club of disco")
+```
+
+De visualisatie is nu helemaal compleet! Op basis van dit voorbeeld kun je hetzelfde doen voor de relatie tussen `banen_aantal_uren_cat` en `bezoek_bar_4wk`. Maak nu een soortgelijke figuur als hierboven met alle genoemde elementen. Geef vervolgens een interpretatie van de relatie met concrete verwijzingen naar de uitkomsten in de figuur. Gebruik ook de eerder gemaakte tabellen om percentages te noemen.
+
+(gebruik `banen_aantal_uren_cat2` indien het niet gelukt is om `banen_aantal_uren_cat` te maken)
+
+```{r}
+# staafdiagram maken voor relatie aantal gewerkte uren en bezoek bar  
+
+```
+
+> [Jouw antwoord hier]
+
+## Betrouwbaarheidsinterval
+
+### Proportie schatten
+
+Als laatste onderdeel gaan we een schatting maken van het cocaïnegebruik in het afgelopen jaar binnen de populatie uitgaande jongeren, waar onze dataset `data_uitgaan` een steekproef van bevat. Je hebt kunnen lezen in het [quantcrim](https://joostjansen.github.io/quantcrim/) handboek waarom we dit doen en hoe.
+
+We gaan de proportie van cocaïnegebruik schatten middels een 95%-betrouwbaarheidsinterval voor de variabele `cocaine_laatste_jaar`. Daarvoor moeten we eerst zelf de functie `prop_bhi_95()` aanmaken middels de onderstaande code.
+
+(Je hoeft dit alleen te runnen, de code van de functie hoef je niet noodzakelijk te kennen)
+
+```{r}
+# functie schrijven voor berekenen 95%-bhi proportie 
+prop_bhi_95 <- function(p, n) {
+  p + c(-1, 1) * 1.96 * sqrt(p * (1 - p) / n)
+}
+```
+
+Als voorbeeld kijken we naar het gebruik van een andere drug: amfetamine (ook wel bekend als speed). `amfetamine_laatste_jaar` meet of respondenten in het afgelopen jaar wel of niet amfetamine hebben gebruikt. Om te zien wat de proportie ervan in de steekproef is ($\hat{p}$), kunnen we simpelweg een tabel met proporties opvragen van de variabele.
+
+```{r}
+# tabel met proporties van amfetamine_laatste_jaar
+table(data_uitgaan$amfetamine_laatste_jaar) |> prop.table()
+```
+
+We zien dat 21,1% het afgelopen jaar amfetamine heeft gebruikt, onze is steekproefproportie $\hat{p}$ is dus 0,211.
+
+Voor het schatten van het betrouwbaarheidsinterval moeten we voor functie `prop_bhi_95()` twee gegevens toevoegen: de steekproefproportie `p` en het aantal respondenten `n` in de steekproef. Daarvoor is het goed het aantal valide (oftewel, niet-missende) observaties te checken voor `amfetamine_laatste_jaar`. Dit kunnen we doen middels de functie `valid.n()`.
+
+```{r}
+# checken aantal valide observaties amfetamine_laatste_jaar
+valid.n(data_uitgaan$amfetamine_laatste_jaar)
+```
+
+Alle 350 respondenten hebben een valide score op `amfetamine_laatste_jaar`. Daarmee kunnen we nu het 95%-bhi berekenen.
+
+(let op dat je in R een `.` gebruikt als decimaal een plaats van een `,`)
+
+```{r}
+# 95%-bhi berekenen voor amfetamine_laatste_jaar
+prop_bhi_95(p = 0.211, n = 350)
+```
+
+We hebben een 95%-bhi met 0,168 als ondergrens en 0,254 als bovengrens. Dit wil zeggen dat als we steekproefonderzoek in principe oneindig zouden herhalen, we in 95 van 100 steekproeven een waarde tussen de 16,8% en 25,4% zouden vinden. Dit is onze schatting van de populatieproportie van het amfetamine gebruik in het afgelopen jaar. Dit formuleren we ook wel als: we kunnen met 95% betrouwbaarheid stellen dat de proportie amfetaminegebruik in het laatste jaar ergens tussen 0,168 en 0,254 ligt, gebaseerd op (hypothetische) herhaalde steekproeven en geen additionele relevante kennis over het gebruik binnen deze populatie.
+
+Onze steekproef geeft daarmee redelijk inzicht in de hoogte van het amfetaminegebruik in de bredere populatie van uitgaande jongeren. Ongeveer 17% tot 25% heeft deze drug gebruikt, kunnen we met enige betrouwbaarheid stellen. Het verschil tussen de ondergrens en bovengrens is niet heel groot $25,4\%-16,8\%=8,6\%$, we weten het dus redelijk nauwkeurig.
+
+Maak nu een schatting van het cocaïnegebruik in het laatste jaar (`cocaine_laatste_jaar)`. Herhaal daarvoor de stappen hierboven: maak een tabel, check het aantal valide waarden en bereken een 95%-bhi. Geef daarna een interpretatie van de uitkomst. Let daarbij op de juiste formuleringen zoals beschreven in [quantcrim](https://joostjansen.github.io/quantcrim/003-02-betrouwbaarheidsinterval.html).
+
+```{r}
+# tabel met proporties van cocaine_laatste_jaar
+
+```
+
+```{r}
+# checken aantal valide observaties cocaine_laatste_jaar
+
+```
+
+```{r}
+# 95%-bhi berekenen voor cocaine_laatste_jaar
+
+```
+
+> [Jouw antwoord hier]
+
+### Gemiddelde schatten
+
+We gaan nu op soortgelijke wijze het populatiegemiddelde schatten van een kwantitatieve variabele (in tegenoverstelling tot de kwalitatieve variabele `cocaine_laatste_jaar`). We kijken daarbij ook naar de invloed van de grootte van de steekproef. We doen dit voor `waardering_uitgaansleven`, dit is een variabele die meet hoe respondenten het uitgaansleven in hun woonplaats waarderen op een schaal van 1 tot en met 10.
+
+Als voorbeeld kijken we naar de variabele `bruto_maandinkomen`, deze meet hoeveel respondenten bruto per maand verdienen in euro's. Er is een functie in R waarmee we met een paar regels code het 95%-bhi kunnen verkrijgen voor een gemiddelde. Deze functie heet `t.test()` (we komen volgende week uitgebreider terug op deze functie).
+
+We berekenen eerst het bhi met `t.test()`. Om het bhi te verkrijgen, moet we het eerst opslaan in een apart object. Dit object noemen we `resultaat`. Middels de assignment-operator `<-` slaan we het op, zie eerste regel in het codeblok hieronder.
+
+Vervolgens moeten we het bhi weer extraheren uit dit object, dit doen we middels `$conf.int` en het weer op te slaan in een nieuw object. Wat we hier zeggen is: uit het object `resultaat`, haal het betrouwbaarheidsinterval `conf.int` en sla dit op in een ander object getiteld `bhi_inkomen`.
+
+Als laatste hoeven we dit laatste object alleen uit te printen middels de functie `print()`.
+
+```{r}
+# 95%-bhi berekenen voor bruto_maandinkomen en opslaan in object
+resultaat <- t.test(data_uitgaan$bruto_maandinkomen)
+
+# bhi extraheren uit object
+bhi_inkomen <- resultaat$conf.int
+
+# printen bhi
+print(bhi_inkomen)
+```
+
+Op de eerste regel van de output staat de uitkomst van onze schatting. Dit bhi zegt dat we met 95% betrouwbaarheid kunnen stellen dat binnen de populatie uitgaande jongeren het gemiddelde bruto maandinkomen tussen 2236 euro en 2544 euro ligt, gebaseerd op (hypothetische) herhaalde steekproeven en geen additionele relevante kennis over het inkomen binnen deze populatie. We weten dit vrij nauwkeurig nu, het bereik van het bhi is ongeveer 300 euro ($2544-2236=308$).
+
+Bereken nu zelf een 95%-bhi voor `waardering_uitgaansleven`, Geef een interpretatie van de uitkomst. Let daarbij op de juiste formuleringen zoals beschreven in [quantcrim](https://joostjansen.github.io/quantcrim/003-02-betrouwbaarheidsinterval.html).
+
+```{r}
+# 95%-bhi berekenen voor waardering_uitgaansleven en opslaan in object
+
+# bhi extraheren uit object
+
+# printen bhi
+
+```
+
+> [Jouw antwoord hier]
+
+#### Invloed steekproefgrootte
+
+We hebben gezien in [quantcrim](https://joostjansen.github.io/quantcrim/) dat de grootte van de steekproef van invloed kan zijn op het bereik van ons betrouwbaarheidsinterval. Dit onderzoeken we ook hier. We trekken twee steekproeven uit de dataset `data_uitgaan`, één van 30 respondenten en één van 100 respondenten. Dit kunnen we doen via de functie `slice_sample()`. Daarvoor selecteren we de data (`data_uitgaan`) en het aantal respondenten (`30` of `100`). Vervolgens slaan we deze steekproeven op in een nieuw dataframe (`steekproef_30_resp` en `steekproef_100_resp`). We gebruiken de functie `set.seed()` om het voorbeeld te kunnen reproduceren.
+
+```{r}
+set.seed(010) # voor reproduceren voorbeeld
+
+# steekproef trekken van 30 personen
+steekproef_30_resp <- slice_sample(data_uitgaan, n = 30)
+
+# steekproef trekken van 100 personen
+steekproef_100_resp <- slice_sample(data_uitgaan, n = 100)
+```
+
+Je kunt rechts in je Environment direct zien of het gelukt is. Er zijn twee nieuwe dataframes `steekproef_30_resp` en `steekproef_100_resp` aangemaakt met respectievelijk 30 en 100 observaties.
+
+Voor beide steekproeven berekenen we nu een 95%-bhi van `bruto_maandinkomen`. Daarvoor gebruiken we de code die we eerder hebben gebruikt om een betrouwbaarheidsinterval te verkrijgen. Het belangrijkste is dat we `data_uitgaan` vervangen met onze nieuwe dataframes. We kunnen ook de namen van de andere objecten vervangen voor de duidelijkheid (bijvoorbeeld van `resultaat` naar `resultaat_30_resp`). Dit doen we eerst voor de steekproef met 30 respondenten.
+
+```{r}
+# 95%-bhi berekenen voor bruto_maandinkomen en opslaan in object
+# met steekproef 30 respondenten
+resultaat_30_resp <- t.test(steekproef_30_resp$bruto_maandinkomen)
+
+# bhi extraheren uit object
+bhi_inkomen_30_resp <- resultaat_30_resp$conf.int
+
+# printen bhi
+print(bhi_inkomen_30_resp)
+```
+
+Je ziet dat het betrouwbaarheidsinterval van het bruto maandinkomen nu een stuk wijder is: $[1679; 2631]$.
+
+We herhalen deze exercitie voor de steekproef met 100 respondenten.
+
+```{r}
+# 95%-bhi berekenen voor bruto_maandinkomen en opslaan in object
+# met steekproef 100 respondenten
+resultaat_100_resp <- t.test(steekproef_100_resp$bruto_maandinkomen)
+
+# bhi extraheren uit object
+bhi_inkomen_100_resp <- resultaat_100_resp$conf.int
+
+# printen bhi
+print(bhi_inkomen_100_resp)
+```
+
+Het betrouwbaarheidsinterval is hier $[2155; 2748]$. Je ziet dat de uitkomsten vrij sterk variëren afhankelijk van de getrokken steekproef en de grootte ervan. Bij de steekproef van 30 personen komen we uit op een 95%-bhi tussen de 1679 en 2631 euro. Dit is een vrij groot bereik (ongeveer 1000 euro) en geeft ons niet zo veel inzicht in het mogelijke populatiegemiddelde van het bruto maandinkomen. Bij de tweede steekproef is dit 95%-bhi tussen de 2155 en 2748 euro. Het bereik is hier rond de 600 euro, waardoor we het gemiddelde bruto maandinkomen binnen deze populatie nog steeds niet heel nauwkeurig weten te schatten. Ook is de ondergrens van het eerste bhi (1679 euro) bijvoorbeeld substantieel lager dan die van het tweede bhi (2155 euro). De schattingen van het gemiddelde bruto inkomen in deze populatie kunnen dus aanzienlijk verschillen.
+
+Herhaal nu bovenstaande stappen voor `waardering_uitgaansleven.` Trek twee steekproeven van 30 en 100 respondenten. De `set.seed()` is al ingesteld in het blok hier beneden.
+
+```{r}
+set.seed(666)
+
+# steekproef trekken van 30 personen
+
+# steekproef trekken van 100 personen
+
+```
+
+Bereken vervolgens het 95%-bhi voor beide steekproeven. Geef een interpretatie van beide betrouwbaarheidsintervallen en vergelijk deze met elkaar.
+
+```{r}
+# 95%-bhi berekenen voor waardering_uitgaansleven en opslaan in object
+# met steekproef 30 respondenten
+
+# bhi extraheren uit object
+
+# printen bhi
+
+```
+
+```{r}
+# 95%-bhi berekenen voor waardering_uitgaansleven en opslaan in object
+# met steekproef 100 respondenten
+
+# bhi extraheren uit object
+
+# printen bhi
+
+```
+
+> [Jouw antwoord hier]
+
+## Opdracht inleveren
+
+Je tweede practicumopdracht zit er weer op. Je hebt meer geoefend met relaties tussen variabelen te onderzoeken en ook een aantal populatieparameters geschat middels een bhi.
+
+Om een complete te krijgen, moet je op alle vragen een serieus antwoord hebben gegeven. Check dus of je geen vragen bent vergeten of hebt overgeslagen.
+
+Laat je opdracht even checken door Gijs of Zoë (als zij tijd hebben), dan weet je meteen of je nog onderdelen kan verbeteren.
+
+Als laatste moet je de opdracht inleveren via Canvas. De deadline hiervoor is **vrijdag 23:59**. Om de opdracht in te leveren, moet je er eerst een html-bestand van maken. Zoek hierboven naar 'Knit' (naast het bol garen icoontje) en klik hierop. R maakt dan een html van je opdracht en slaat deze op in dezelfde map op je computer waar het .Rmd bestand staat.
+
+Check tenslotte goed of jouw html-bestand de juiste R output en antwoorden bevat. Lever het html-bestand vervolgens in op Canvas bij de juiste uploadbox.
+
+Let op: vanaf deze week worden geen .Rmd-bestanden meer geaccepteerd. Dit leidt tot een incomplete. Als het niet lukt een html-bestand te maken, zul je hier dus een oplossing voor moeten vinden.
+
+Groetjes!

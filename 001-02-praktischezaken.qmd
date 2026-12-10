@@ -56,7 +56,7 @@ Het kwanti-tentamen zal een mix zijn van vragen over de stof uit de onderwijsgro
 ## Overzicht stof per week
 
 |  |  |  |
-|------------------------|------------------------|------------------------|
+|----|----|----|
 | **Week** | **Voorbereiding en practicum** | **College** |
 | 4 | Data beschrijven | \- |
 | 5 | Steekproeven en betrouwbaarheidsinterval | Verdieping onderzoeksontwerp en steekproeven |
