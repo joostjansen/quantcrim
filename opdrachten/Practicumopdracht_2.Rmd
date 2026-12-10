@@ -322,9 +322,9 @@ ggplot(leeftijd_bezoek_club,
   labs(fill = "Bezoek van een club of disco")
 ```
 
-De visualisatie is nu helemaal compleet! Op basis van dit voorbeeld kun je hetzelfde doen voor de relatie tussen `banen_aantal_uren_cat` en `bezoek_bar_4wk`. Maak nu een soortgelijke figuur als hierboven met alle genoemde elementen. Geef vervolgens een interpretatie van de relatie met concrete verwijzingen naar de uitkomsten in de figuur. Gebruik ook de eerder gemaakte tabellen om percentages te noemen.
+De visualisatie is nu helemaal compleet! Op basis van dit voorbeeld kun je hetzelfde doen voor de relatie tussen `baan_aantal_uren_cat` en `bezoek_bar_4wk`. Maak nu een soortgelijke figuur als hierboven met alle genoemde elementen. Geef vervolgens een interpretatie van de relatie met concrete verwijzingen naar de uitkomsten in de figuur. Gebruik ook de eerder gemaakte tabellen om percentages te noemen.
 
-(gebruik `banen_aantal_uren_cat2` indien het niet gelukt is om `banen_aantal_uren_cat` te maken)
+(gebruik `baan_aantal_uren_cat2` indien het niet gelukt is om `banen_aantal_uren_cat` te maken)
 
 ```{r}
 # staafdiagram maken voor relatie aantal gewerkte uren en bezoek bar  
