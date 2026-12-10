@@ -21,11 +21,11 @@ Als je een error krijgt, kijk dan wat daarin staat. Soms kun je daar al makkelij
 
 Let op de `\` veranderen in `/` bij Windows besturingssysteem.
 
-Als je overal errors ziet in je html komt het omdat het bestand niet goed is ingelezen in R via het codeblok.
+Als je overal errors ziet in je html komt het omdat het de dataset [data_uitgaan.rds]{.underline} niet goed is ingelezen in R via het codeblok.
 
 ### Meetniveaus
 
-Temperatuur is normaal een interval variabele (kan ook onder 0 zijn). Omdat het in deze dataset gaat om *gevoels*temperatuur, waarbij expliciet wordt aangegeven dat de score van 0 tot 100 loopt, spreken we van een ratio variabele.
+Temperatuur is normaal een interval variabele (kan ook onder 0 zijn). Omdat het in deze dataset gaat om *gevoels*temperatuur, waarbij expliciet wordt aangegeven dat de score van 0 tot 100 loopt, spreken we van een ratio variabele (met absoluut nulpunt).
 
 ## Introductie
 
@@ -104,11 +104,11 @@ De lijn loopt schuinrechts naar boven. Dit duidt op een positieve relatie: respo
 Maak nu eenzelfde soort spreidingsdiagram voor `glazen_alcohol_uitgaansdag` en `gevoelstemperatuur_alcohol`, inclusief de jitter en regressielijn. Zorg ook dat de achtergrond, labels en titel passend zijn. Kijk eventueel naar hoe je dat hebt geleerd in de vorige practicumopdracht. Beschrijf daarna de relatie tussen deze variabelen. Verwijs concreet naar wat je ziet in de figuur.
 
 ```{r}
-# spreidingsdiagram van aantal glazen alcool en gevoelstemperatuur alcohol
+# spreidingsdiagram van aantal glazen alcohol en gevoelstemperatuur alcohol
 
 ```
 
-> [Jouw antwoord hier]
+> \[Jouw antwoord hier\]
 
 ## Gestapelde staafdiagram 2.0
 
@@ -127,9 +127,9 @@ Als voorbeeld nemen we de relatie tussen `leeftijd` en `bezoek_club_4wk`. Deze l
 
 Voordat we beginnen met de stappen, geef eerst aan wat het meetniveau is van `baan_aantal_uren` en `bezoek_bar_4wk` met een korte toelichting.
 
-> `baan_aantal_uren`: [Jouw antwoord hier]
+> `baan_aantal_uren`: \[Jouw antwoord hier\]
 >
-> `bezoek_bar_4wk`: [Jouw antwoord hier]
+> `bezoek_bar_4wk`: \[Jouw antwoord hier\]
 
 ### Hercoderen variabele
 
@@ -181,7 +181,7 @@ Maak nu een nieuwe variabele `baan_aantal_uren_cat` aan met drie categorieën: "
 
 Leg uit waaraan je kan zien of het hercoderen gelukt is.
 
-> [Jouw antwoord hier]
+> \[Jouw antwoord hier\]
 
 ### Kruistabellen {#sec-kruistabel}
 
@@ -322,16 +322,16 @@ ggplot(leeftijd_bezoek_club,
   labs(fill = "Bezoek van een club of disco")
 ```
 
-De visualisatie is nu helemaal compleet! Op basis van dit voorbeeld kun je hetzelfde doen voor de relatie tussen `banen_aantal_uren_cat` en `bezoek_bar_4wk`. Maak nu een soortgelijke figuur als hierboven met alle genoemde elementen. Geef vervolgens een interpretatie van de relatie met concrete verwijzingen naar de uitkomsten in de figuur. Gebruik ook de eerder gemaakte tabellen om percentages te noemen.
+De visualisatie is nu helemaal compleet! Op basis van dit voorbeeld kun je hetzelfde doen voor de relatie tussen `baan_aantal_uren_cat` en `bezoek_bar_4wk`. Maak nu een soortgelijke figuur als hierboven met alle genoemde elementen. Geef vervolgens een interpretatie van de relatie met concrete verwijzingen naar de uitkomsten in de figuur. Gebruik ook de eerder gemaakte tabellen om percentages te noemen.
 
-(gebruik `banen_aantal_uren_cat2` indien het niet gelukt is om `banen_aantal_uren_cat` te maken)
+(gebruik `baan_aantal_uren_cat2` indien het niet gelukt is om `banen_aantal_uren_cat` te maken)
 
 ```{r}
 # staafdiagram maken voor relatie aantal gewerkte uren en bezoek bar  
 
 ```
 
-> [Jouw antwoord hier]
+> \[Jouw antwoord hier\]
 
 ## Betrouwbaarheidsinterval
 
@@ -396,7 +396,7 @@ Maak nu een schatting van het cocaïnegebruik in het laatste jaar (`cocaine_laat
 
 ```
 
-> [Jouw antwoord hier]
+> \[Jouw antwoord hier\]
 
 ### Gemiddelde schatten
 
@@ -434,7 +434,7 @@ Bereken nu zelf een 95%-bhi voor `waardering_uitgaansleven`, Geef een interpreta
 
 ```
 
-> [Jouw antwoord hier]
+> \[Jouw antwoord hier\]
 
 #### Invloed steekproefgrootte
 
@@ -517,7 +517,7 @@ Bereken vervolgens het 95%-bhi voor beide steekproeven. Geef een interpretatie v
 
 ```
 
-> [Jouw antwoord hier]
+> \[Jouw antwoord hier\]
 
 ## Opdracht inleveren
 
