@@ -553,7 +553,8 @@ window.Quarto = {
   <ul>
   <li><a href="#t-verdeling" id="toc-t-verdeling" class="nav-link active" data-scroll-target="#t-verdeling"><span class="header-section-number">11.1</span> T-verdeling</a>
   <ul class="collapse">
-  <li><a href="#bhi-op-basis-van-t-verdeling" id="toc-bhi-op-basis-van-t-verdeling" class="nav-link" data-scroll-target="#bhi-op-basis-van-t-verdeling"><span class="header-section-number">11.1.1</span> Bhi op basis van t-verdeling</a></li>
+  <li><a href="#rapportage-statistische-significantie" id="toc-rapportage-statistische-significantie" class="nav-link" data-scroll-target="#rapportage-statistische-significantie"><span class="header-section-number">11.1.1</span> Rapportage statistische significantie</a></li>
+  <li><a href="#bhi-op-basis-van-t-verdeling" id="toc-bhi-op-basis-van-t-verdeling" class="nav-link" data-scroll-target="#bhi-op-basis-van-t-verdeling"><span class="header-section-number">11.1.2</span> Bhi op basis van t-verdeling</a></li>
   </ul></li>
   <li><a href="#sec-hypoformuleren" id="toc-sec-hypoformuleren" class="nav-link" data-scroll-target="#sec-hypoformuleren"><span class="header-section-number">11.2</span> Hypotheses formuleren</a></li>
   <li><a href="#sec-eenzijdigtweezijdig" id="toc-sec-eenzijdigtweezijdig" class="nav-link" data-scroll-target="#sec-eenzijdigtweezijdig"><span class="header-section-number">11.3</span> Tweezijdig/eenzijdig toetsen</a></li>
@@ -604,8 +605,17 @@ window.Quarto = {
 </div><div id="fn2"><p><sup>2</sup>&nbsp;Het aantal vrijheidsgraden bij een t-toets voor onafhankelijke groepen en ongelijke varianties wordt normaliter via een ingewikkelde formule berekend. Omdat bij dit voorbeeld de varianties gelijk zijn alsmede het aantal respondenten, hoeven we alleen <span class="math inline">\(n-2\)</span> te doen om het aantal vrijheidsgraden te verkrijgen.</p></div></div><p>De toetsingsgrootheid <span class="math inline">\(t_g\)</span> is de t-waarde die correspondeert met het steekproefresultaat en waar deze zich bevindt onder de H<sub>0</sub>-verdeling. Elke toets kent zijn eigen formule om dit te berekenen. Bij de R-output uit het <a href="./004-01-onafhankelijkegroepen.html#sec-statistischesignificantie">voorbeeld</a> kun je zien dat (afgerond) <span class="math inline">\(t_g=2,440\)</span>. Deze waarde komt dus overeen met gevonden verschil in gemiddeldes van 2,7 glazen.</p>
 <p>In de figuur hieronder wordt bovenstaande gevisualiseerd. Je ziet dus dat dit in feite niet anders is dan wat we in het vorige hoofdstuk hebben gezien. De t-waardes worden gebruikt om de bijbehorende grens van het significantieniveau en de overschrijdingskans te bepalen.</p>
 <p><img src="afbeeldingen/h0_kritieke_grens_t.png" class="img-fluid"></p>
-<section id="bhi-op-basis-van-t-verdeling" class="level3 page-columns page-full" data-number="11.1.1">
-<h3 data-number="11.1.1" class="anchored" data-anchor-id="bhi-op-basis-van-t-verdeling"><span class="header-section-number">11.1.1</span> Bhi op basis van t-verdeling</h3>
+<section id="rapportage-statistische-significantie" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="rapportage-statistische-significantie"><span class="header-section-number">11.1.1</span> Rapportage statistische significantie</h3>
+<p>Nu je hebt geleerd over de t-verdeling, kunnen we een iets meer formele interpretatie opstellen dan in het vorige hoofdstuk. We rapporteren de uitkomst van een significantietoets vaak op de volgende manier:</p>
+<blockquote class="blockquote">
+<p>Er blijkt sprake te zijn van een significant verschil in het gemiddelde aantal gedronken glazen alcohol tussen mannen en vrouwen (<span class="math inline">\(t_g(38) = 2,440, p = 0,019\)</span>). Als de nulhypothese waar was en alle aannames klopten, zou de kans op dit resultaat of extremer kleiner dan 5% zijn (namelijk 1,9%). Dit onderzoek is een indicatie dat we de nulhypothese kunnen verwerpen. Mannen drinken gemiddeld 2,7 meer glazen alcohol dan vrouwen in de steekproef.</p>
+</blockquote>
+<p>We benoemen dus het aantal vrijheidsgraden (38), de toetsingsgrootheid (2,440), de p-waarde (0,019) en het gevonden verschil (2,7). De genoemde waardes hier kun je deels terugvinden het in het vorige hoofdstuk.</p>
+<p>Deze wijze van rapporteren zul je ook in practica en komende hoofdstukken terug vinden.</p>
+</section>
+<section id="bhi-op-basis-van-t-verdeling" class="level3 page-columns page-full" data-number="11.1.2">
+<h3 data-number="11.1.2" class="anchored" data-anchor-id="bhi-op-basis-van-t-verdeling"><span class="header-section-number">11.1.2</span> Bhi op basis van t-verdeling</h3>
 <p>We maken het ons iets makkelijker in deze cursus door voornamelijk te kijken naar bhi’s. Daarvoor hebben we alleen de kritieke grenswaarde <span class="math inline">\(t_k\)</span> nodig en niet de toetsingsgrootheid <span class="math inline">\(t_g\)</span>. De laatste is alleen van toepassing bij de methode van statistische significantie.</p>
 <p>We doorlopen nu nogmaals het voorbeeld uit het vorige hoofdstuk, maar nu met 15 mannen en 15 vrouwen. We berekenen handmatig het bhi volgens de t-verdeling. Dan krijg je een idee hoe een bhi voor een t-toets voor onafhankelijke groepen tot stand komt. De formule is als volgt:</p>
 <p><span class="math display">\[

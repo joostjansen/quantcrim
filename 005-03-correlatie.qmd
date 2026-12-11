@@ -117,11 +117,11 @@ cor.test(x = data_uitgaan$glazen_alcohol_uitgaansdag,
          method = "pearson")
 ```
 
-Je kunt onderaan de output zien wat de correlatie is: 0,075. Dit wijst erop dat het verband verwaarloosbaar is.[^005-03-correlatie-6] De p-waarde is verder $p=0,26$. Dit is hoger dan $\alpha=0,05$ en daarmee is het resultaat niet significant.
+Je kunt onderaan de output zien wat de correlatie is: 0,075. Dit wijst erop dat het verband verwaarloosbaar is.[^005-03-correlatie-6] De p-waarde is verder $p=0,26$. Omdat we een eenzijdige hypothese hebben, moeten we deze nog door twee delen: $p=0,26/2=0,13$ Dit is hoger dan $\alpha=0,05$ en daarmee is het resultaat niet significant.
 
 [^005-03-correlatie-6]: Dit hadden we redelijkerwijs kunnen verwachten door wat we al bij de spreidingsdiagram observeerden.
 
-We kunnen dit als volgt rapporteren. Er lijkt sprake te zijn van een positieve maar verwaarloosbare samenhang tussen het aantal gedronken glazen alcohol en aantal gerookte sigaretten op een uitgaansdag, die niet-significant is ($r=0,075, p=0,26$). Gegeven de nulhypothese dat er geen of een negatieve correlatie is in de populatie, is dit resultaat dus vrij waarschijnlijk. We hebben dus geen aanleiding de nulhypothese te verwerpen.
+We kunnen dit als volgt rapporteren. Er lijkt sprake te zijn van een positieve maar verwaarloosbare samenhang tussen het aantal gedronken glazen alcohol en aantal gerookte sigaretten op een uitgaansdag, die niet-significant is ($r=0,075, p=0,13$). Gegeven de nulhypothese dat er geen of een negatieve correlatie is in de populatie, is dit resultaat dus vrij waarschijnlijk. We hebben dus geen aanleiding de nulhypothese te verwerpen.
 
 ### Betrouwbaarheidsinterval
 

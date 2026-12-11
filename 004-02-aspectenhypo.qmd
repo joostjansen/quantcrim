@@ -39,6 +39,16 @@ In de figuur hieronder wordt bovenstaande gevisualiseerd. Je ziet dus dat dit in
 
 ![](afbeeldingen/h0_kritieke_grens_t.png)
 
+### Rapportage statistische significantie
+
+Nu je hebt geleerd over de t-verdeling, kunnen we een iets meer formele interpretatie opstellen dan in het vorige hoofdstuk. We rapporteren de uitkomst van een significantietoets vaak op de volgende manier:
+
+> Er blijkt sprake te zijn van een significant verschil in het gemiddelde aantal gedronken glazen alcohol tussen mannen en vrouwen ($t_g(38) = 2,440, p = 0,019$). Als de nulhypothese waar was en alle aannames klopten, zou de kans op dit resultaat of extremer kleiner dan 5% zijn (namelijk 1,9%). Dit onderzoek is een indicatie dat we de nulhypothese kunnen verwerpen. Mannen drinken gemiddeld 2,7 meer glazen alcohol dan vrouwen in de steekproef.
+
+We benoemen dus het aantal vrijheidsgraden (38), de toetsingsgrootheid (2,440), de p-waarde (0,019) en het gevonden verschil (2,7). De genoemde waardes hier kun je deels terugvinden het in het vorige hoofdstuk.
+
+Deze wijze van rapporteren zul je ook in practica en komende hoofdstukken terug vinden.
+
 ### Bhi op basis van t-verdeling
 
 We maken het ons iets makkelijker in deze cursus door voornamelijk te kijken naar bhi's. Daarvoor hebben we alleen de kritieke grenswaarde $t_k$ nodig en niet de toetsingsgrootheid $t_g$. De laatste is alleen van toepassing bij de methode van statistische significantie.

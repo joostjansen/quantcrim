@@ -17,7 +17,7 @@ In dit hoofdstuk gaan we naar een andere t-toets kijken: de **t-toets voor afhan
 
 [^004-03-afhankelijkegroepen-2]: De terminologie rondom t-toetsen kan wat verwarrend zijn, omdat beide type t-toetsen het over 'groepen' hebben. Belangrijk om te onthouden is dat we bij 'onafhankelijke groepen' in principe tussen twee groepen vergelijken (zoals we het woord groepen normaliter gebruiken) en bij 'afhankelijke groepen' in principe binnen één groep vergelijken.
 
-We gaan de t-toets voor afhankelijke groepen uitwerken met een voorbeeld. Volgens traditie doen we dit eerst handmatig en daarna computermatig om inzicht te krijgen in het proces. Na alle voorgaande hoofdstukken kunnen we natuurlijk niet anders dan een betrouwbaarheidsinterval te berekenen.
+We gaan de t-toets voor afhankelijke groepen uitwerken met een voorbeeld. Volgens traditie doen we dit eerst handmatig en daarna computermatig om inzicht te krijgen in het proces. Daarna doen we een toets van statistische significantie. Na alle voorgaande hoofdstukken kunnen we natuurlijk niet anders dan ook een betrouwbaarheidsinterval te berekenen.
 
 ## Beetje pips van de dips
 
@@ -120,7 +120,11 @@ t.test(x = data_uitgaan$gemoed_dinsdag_na_xtc, # eerste variabele
 
 ### Interpretatie en conclusie
 
-We laten onze befaamde interpretatie los op de uitkomst:
+Als we ons zouden richten op statistische significantie alleen, zouden we tot de volgende conclusie komen:
+
+> Er blijkt geen sprake te zijn van een significant gemiddeld verschil tussen xtc en 3-mmc betreffende de gemoedstoestand op dinsdag ($t_g(81) = 0,538, p = 0,592$). Als de nulhypothese waar was en alle aannames klopten, is dit resultaat of extremer niet waarschijnlijk. Dit onderzoek is geen indicatie dat we de nulhypothese kunnen verwerpen.
+
+We laten verder onze befaamde interpretatie van het bhi los op de uitkomst:
 
 > We kunnen met 95% betrouwbaarheid stellen dat het gemiddelde verschil tussen gemoedstoestand op dinsdag na xtc- en 3-mmc-gebruik tussen de -3,35 en 5,84 ligt, gebaseerd op (hypothetische) herhaalde steekproeven en geen additionele relevante kennis.
 
