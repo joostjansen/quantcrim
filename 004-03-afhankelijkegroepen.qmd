@@ -27,7 +27,7 @@ Onder feestgangers is het een bekend verschijnsel: de dinsdagdip. Na een weekend
 
 In dit voorbeeld gaan we kijken of uitgaanders een verschil in dinsdagdip ervaren voor xtc en 3-mmc.[^004-03-afhankelijkegroepen-4] We nemen daarbij de hele populatie van uitgaanders als startpunt. Aangezien we uitgaanders willen vergelijken die zowel xtc als 3-mmc hebben gebruikt, beperken we onze populatie tot deze specifieke groep gebruikers. De variabele `gemoed_dinsdag_na_xtc` hebben we al eerder gezien [Histogram](002-02-meetniveaus-visualisaties.qmd#sec-histogram).[^004-03-afhankelijkegroepen-5] We gebruiken voor 3-mmc een zelfde soort variabele: `gemoed_dinsdag_na_mmc`. Laten net als bij de histogram van `gemoed_dinsdag_na_xtc` een histogram maken voor `gemoed_dinsdag_na_mmc`.
 
-[^004-03-afhankelijkegroepen-4]: 3-MMC is een zogenoemde designerdrug die de laatste jaren populair is geworden onder uitgaande jongeren. Voor meer informatie: [Trimbos](https://www.trimbos.nl/kennis/drugs/informatiepermiddel/3-mmc/).
+[^004-03-afhankelijkegroepen-4]: 3-mmc is een zogenoemde designerdrug die de laatste jaren populair is geworden onder uitgaande jongeren. Voor meer informatie: [Trimbos](https://www.trimbos.nl/kennis/drugs/informatiepermiddel/3-mmc/).
 
 [^004-03-afhankelijkegroepen-5]: De $_d$ komt uit het Engels en staat voor *difference*.
 
@@ -90,7 +90,7 @@ sd(data_uitgaan$verschil_xtc_mmc, na.rm = TRUE)
 valid.n(data_uitgaan$verschil_xtc_mmc) # aantal valide waarden
 ```
 
-Deze statistieken geven al wat inzicht in `verschil_xtc_mmc`. Het gemiddelde is 1,2, wat niet heel groot is gezien dat het bereik op originele variabelen 0-100 is. De standaardeviatie is verder vrij groot (20,9) en het minimum (-48) en maximum (42) liggen ver uit elkaar. Verder hebben 82 respondenten een valide waarde op deze variabele. Dat betekent dat van de 350 respondenten in totaal van `data_uitgaan` er 82 zowel ooit xtc als 3-mmc hebben gebruikt.
+Deze statistieken geven al wat inzicht in `verschil_xtc_mmc`. Het gemiddelde is 1,2, wat niet heel groot is gezien dat het bereik op originele variabelen 0-100 is. De standaardeviatie is verder vrij groot (20,9) en het minimum (-48) en maximum (42) liggen ver uit elkaar. Verder hebben 82 respondenten een valide waarde op deze variabele. Dat betekent dat van de 350 respondenten binnen `data_uitgaan` er 82 zowel xtc als 3-mmc hebben gebruikt waarvan ze een mogelijke dinsdagdip hadden.
 
 We kunnen nu statistieken invullen in de formule. We moeten alleen nog de $t_k$ weten. Het aan vrijheidsgraden bij deze toets is $df=n-1=82-1=81$ . De [t-tabel](https://statisticsfundamentals.com/tables/t-distribution-table/) toont dat $t_k=1,990$. Nu kunnen we via de bekende weg alles uitrekenen met behulp van R.
 

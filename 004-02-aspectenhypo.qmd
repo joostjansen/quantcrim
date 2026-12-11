@@ -116,7 +116,7 @@ Bij een eenzijdige hypothese maak je de richting expliciet. Dan zeg je bijvoorbe
 
 Als je de nulhypothese verwerpt, ga je er 'voorlopig' vanuit dat je originele verwachting waar is. Daarvoor is het wel belangrijk dat die nulhypothese een spiegel is van de originele verwachting, dat ze tegenovergesteldes van elkaar zijn. Anders sluiten ze elkaar niet uit.
 
-Het voorbeeld hierboven van de eenzijdige hypothese bevestigt toont waarom. Als je verwacht dat mannen meer drinken dan vrouwen, dan verwacht je dat het verschil groter is dan nul met een hoger gemiddelde bij de mannen. Het tegenovergestelde (de nulhypothese) is dan dat het verschil tussen mannen en vrouwen nul is of lager bij de mannen, vandaar 'kleiner of gelijk aan'.
+Het voorbeeld hierboven van de eenzijdige hypothese toont waarom. Als je verwacht dat mannen meer drinken dan vrouwen, dan verwacht je dat het verschil groter is dan nul met een hoger gemiddelde bij de mannen. Het tegenovergestelde (de nulhypothese) is dan dat het verschil tussen mannen en vrouwen nul is of lager bij de mannen, vandaar 'kleiner of gelijk aan'.
 
 3.  Gebruik de juiste statistische notatie
 
@@ -136,7 +136,7 @@ Dit is een wat langdradige formulering, maar beschrijft wel zo exact mogelijk wa
 
 5.  Het moet duidelijk zijn om welke toets het gaat.
 
-Tot nu toe hebben we alleen een t-toets voor onafhankelijke groepen behandeld. Daarin vergelijken we de gemiddeldes van twee groepen (nominale variabele) op één kwantitatieve variabele met elkaar: $\mu_1 =\mu_2$. In de komende hoofdstukken gaan we nog meer toetsen behandelen: t-toets voor afhankelijke groepen, chi-kwadraat, en correlatie. Uit de formulering van de hypotheses en statistische notatie moet volgen om wat voor soort toets het steeds gaat. Hoe je dat per toets doet, wordt bij de voorbeelden uitgelegd.
+Tot nu toe hebben we alleen een t-toets voor onafhankelijke groepen behandeld. Daarin vergelijken we de gemiddeldes van twee groepen (nominale variabele) op één kwantitatieve variabele met elkaar: $\mu_1 =\mu_2$. In de komende hoofdstukken gaan we nog meer toetsen behandelen: t-toets voor afhankelijke groepen, Bayes factor, chi-kwadraat, en correlatie. Uit de formulering van de hypotheses en statistische notatie moet volgen om wat voor soort toets het steeds gaat. Hoe je dat per toets doet, wordt bij de voorbeelden uitgelegd.
 
 ## Tweezijdig/eenzijdig toetsen {#sec-eenzijdigtweezijdig}
 
