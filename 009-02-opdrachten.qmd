@@ -8,6 +8,8 @@ resources:
   - opdrachten/Practicumopdracht_1_met_antwoorden.html
   - opdrachten/Practicumopdracht_1_met_antwoorden.pdf
   - opdrachten/Practicumopdracht_2.Rmd
+  - opdrachten/Practicumopdracht_2_met_antwoorden.Rmd
+  - opdrachten/Practicumopdracht_2_met_antwoorden.html
 ---
 
 ## Dataset
@@ -29,3 +31,7 @@ Download: [Practicumopdracht 1 antwoordmodel (Rmd)](opdrachten/Practicumopdracht
 ### Practicum 2
 
 Download: [Practicumopdracht 2](opdrachten/Practicumopdracht_2.Rmd){download="Practicumopdracht_2.Rmd"}
+
+Download: [Practicumopdracht 2 antwoordmodel (Rmd)](opdrachten/Practicumopdracht_2_met_antwoorden.Rmd){download="Practicumopdracht_2_met_antwoorden.Rmd"}
+
+Download: [Practicumopdracht 2 antwoordmodel (html)](opdrachten/Practicumopdracht_2_met_antwoorden.html){download="Practicumopdracht_2_met_antwoorden.html"}
