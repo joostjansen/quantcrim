@@ -1,3 +1,10 @@
-# Collegeslides {#sec-colleges}
+---
+title: "Collegeslides"
+format: html
+resources:
+  - collegeslides/Oefencollege_1.Rmd
+---
 
-Volgt
+## Oefencollege 1
+
+Download: [Oefencollege 1](collegeslides/Oefencollege_1.Rmd){download="Oefencollege_1.Rmd"}

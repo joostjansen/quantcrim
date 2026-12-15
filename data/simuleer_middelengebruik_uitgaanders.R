@@ -1189,6 +1189,17 @@ drugs$stedelijkheid_2cat2 <-
                 "niet stedelijk"       ~ "niet-matig stedelijk",
                 NA                     ~  NA)
 
+# hercoderen van makkelijk_aan_drugs_komen
+drugs$makkelijk_aan_drugs_komen_her2 <- 
+  recode_values(drugs$makkelijk_aan_drugs_komen,
+                "helemaal mee oneens"     ~ "niet-redelijk mee eens",
+                "mee oneens"              ~ "niet-redelijk mee eens",
+                "niet mee eens of oneens" ~ "niet-redelijk mee eens",
+                "mee eens"                ~ "niet-redelijk mee eens",
+                "helemaal mee eens"       ~ "sterk mee eens",
+                "weet niet"               ~  NA,
+                NA                        ~  NA)
+
 ## 17. Opslaan ----------------------------------------------------------------
 # Wordt weggeschreven naar een 'data/' submap van de werkmap; deze wordt
 # aangemaakt als hij nog niet bestaat.

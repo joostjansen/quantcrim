@@ -1,5 +1,8 @@
 ---
 title: "Practicumopdracht 2"
+output:
+  html_document:
+    df_print: paged
 ---
 
 ```{r setup, include = FALSE}

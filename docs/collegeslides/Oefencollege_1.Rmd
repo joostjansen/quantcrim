@@ -1,0 +1,139 @@
+---
+title: "Oefencollege 1"
+output:
+  html_document:
+    df_print: paged
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+opts_chunk$set(error = TRUE) # zodat knitten doorgaat in geval van fouten
+```
+
+## Packages en data laden
+
+```{r}
+# laden packages
+library(tidyverse)
+library(modeest)
+library(plotrix)
+library(rmarkdown)
+```
+
+Laad in onderstaande codeblok de dataset in zoals je geleerd hebt tijdens de practica. Vergeet niet de dataset te downloaden van quantcrim en deze op je Bureaublad te zetten.
+
+```{r}
+# data laden
+data_uitgaan <- read_rds("Jouw_pad_hier/data_uitgaan.rds")
+```
+
+## Relaties tussen variabelen beschrijven
+
+### Kwanti vs. kwanti
+
+`leeftijd` vs. `bruto_maandinkomen`
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+### Kwali vs. kwali
+
+`bezoek_dance_4wk` vs. `makkelijk_aan_drugs_komen`
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+ 
+```
+
+## Populatieparameters schatten
+
+### Proportie
+
+`bezoek_dance_4wk`
+
+```{r}
+# functie schrijven voor berekenen 95%-bhi proportie 
+prop_bhi_95 <- function(p, n) {
+  p + c(-1, 1) * 1.96 * sqrt(p * (1 - p) / n)
+}
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+### Gemiddeldes
+
+`glazen_alcohol_uitgaansdag`
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+#### Mannen vs. vrouwen
+
+`geslacht`
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
+
+```{r}
+
+```
