@@ -1,0 +1,305 @@
+---
+title: "Practicumopdracht 3"
+output:
+  html_document:
+    df_print: paged
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+opts_chunk$set(error = TRUE) # zodat knitten doorgaat in geval van fouten
+```
+
+## Introductie
+
+Welkom bij het derde kwantitatieve practicum van M&T I. In dit practicum gaan we de diverse stappen doorlopen om een hypothese te toetsen, inclusief het opstellen van een hypothese, het berekenen van de overschrijdingskans en vergelijken met het significantieniveau, en het interpreteren van een betrouwbaarheidsinterval. We zullen ook weer deels de stof van eerdere weken herhalen. Mocht je niet meer weten hoe iets moet, kun je die instructies in de vorige opdrachten vinden.
+
+Als je nog niet in *Visual* mode werkt, klik dan eerst linksboven in jouw scherm op Visual in plaats van Source. Dit werkt een stuk makkelijker.
+
+Zorg dat je de relevante stof in het [quantcrim handboek](https://joostjansen.github.io/quantcrim/) hebt bestudeerd. Run steeds de code in de blokken met voorbeeldcode. Typ verder zelf de code in de blokken als jij aan de beurt bent (niet kopiëren en plakken!) en geef antwoorden waar dit wordt gevraagd.
+
+Het is de bedoeling dat je volledige en uitgeschreven antwoorden formuleert op vragen. Bijvoorbeeld: "Het percentage respondenten met een hoge opleiding is xx%". En niet: "Hoog opleiding xx%". Verwijs ook steeds naar concrete statistieken bij het interpreteren van een relatie tussen variabelen, bijvoorbeeld: "Het gemiddelde van groep 1 is xx en is daarmee hoger dan het gemiddelde xx van groep 2".
+
+Je mag samenwerken aan de opdracht, maar je moet je eigen antwoorden formuleren en authentiek werk inleveren. Opdrachten die identiek zijn aan andere, worden gezien als **fraude**.
+
+Vergeet niet je opdracht in te leveren als je klaar bent.
+
+## Data laden
+
+Aan het begin van een analyse moeten we altijd als eerste de relevante packages laden. Die staan hieronder. Vergeet dus niet deze code te runnen.
+
+```{r}
+# laden packages
+library(tidyverse)
+library(modeest)
+library(plotrix)
+library(rmarkdown)
+```
+
+De volgende stap is wederom de dataset te laden die we gebruiken voor onze analyses. Deze kun je opnieuw downloaden via [Opdrachten](https://joostjansen.github.io/quantcrim/009-02-opdrachten.html) (het bestand [data_uitgaan.rds]{.underline}). Sla deze dataset op in je Bureaublad.
+
+Laad net als vorige week de dataset. Het is belangrijk dat je dit via onderstaande codeblok doet. Zie daarvoor de instructies in Practicumopdracht 1. Je moet de code zo aanpassen dat je de data kan laden vanuit je eigen Bureaublad.
+
+```{r}
+# laden data
+data_uitgaan <- read_rds("Jouw_pad_hier/data_uitgaan.rds")
+```
+
+## Hypotheses formuleren
+
+We beginnen met een oefening over het formuleren van hypotheses. Hieronder staan een aantal wiskundige symbolen. Die kun je eventueel kopiëren-plakken voor de antwoorden.
+
+≠ \> \< ≥ ≤ 𝑃~1~ 𝑃~2~ 𝜇~1~ 𝜇~2~ 𝜇~d~
+
+### Leeftijd en 3-mmc
+
+3-mmc is een drug die de laatste jaren populairder is geworden onder uitgaanspubliek. Omdat het gebruik vaker lijkt voor te komen onder jonge uitgaanders, wil een onderzoeker testen of de proportie laatste-jaar gebruik van 3-mmc *hoger* is onder uitgaanders in de jonge leeftijdscategorie (16-25 jaar) dan onder uitgaanders in de oudere leeftijdscategorie (26-35 jaar). ($P_1>P_2$). Zij stelt daarom de volgende nulhypothese op:
+
+H~0~: Er is geen verschil in de proporties van 3-mmc gebruik in het afgelopen jaar tussen uitgaanders van 16-25 jaar en 26-35 jaar. ($P_1=P_2$).
+
+Leg uit wat verkeerd is aan deze nulhypothese en formuleer de juiste hypothese inclusief statistische notatie.
+
+> [Jouw antwoord hier]
+
+### Inkomen en stappen
+
+Een andere onderzoeker wil graag testen of er een significant verschil bestaat tussen uitgaanders met een laag maandinkomen en hoog maandinkomen in hoeveel dagen ze gemiddeld zijn uitgegaan in de afgelopen 4 weken. ($\mu_1\neq\mu_2$) Daarvoor formuleert hij de volgende nulhypothese:
+
+H~0~: Arme mensen gaan evenveel stappen als rijke mensen.
+
+Leg uit wat hier aan mankeert en verbeter waar mogelijk de bovenstaande nulhypothese.
+
+> [Jouw antwoord hier]
+
+## T-toets voor onafhankelijke groepen
+
+We gaan nu voor de eerste keer een hypothese toetsen (spannund!). Dat doen we voor de relatie tussen de mate waarin men in een stedelijke omgeving woont (`stedelijkheid`) en de mate waarin men het lokale uitgaansleven waardeert (`waardering_uitgaansleven`). Deze laatste variabele heb je in de vorige opdracht ook al gezien.
+
+We doorlopen meerdere onderdelen van het hypothese toetsen: een hypothese opstellen, de significantie toetsen, een bhi berekenen en de praktische relevantie bepalen. We beginnen echter met hercoderen van de variabele `stedelijkheid` naar twee categorieën.
+
+Omdat het bij deze toets gaat om het vergelijken van de score op één kwantitatieve variabele (`waardering_uitgaansleven)` voor twee groepen (op basis van `stedelijkheid`), spreken we van een t-toets voor onafhankelijke groepen.
+
+### Hercoderen variabele
+
+Om te beginnen, vraag eerst een tabel met aantallen (inclusief NAs) op van `stedelijkheid`.
+
+```{r}
+# tabel met aantallen (inclusief NAs) van stedelijkheid
+
+```
+
+Op basis van de antwoordcategorieën en de beschrijving van de variabele, leg uit wat het meetniveau is van `stedelijkheid`.
+
+> [Jouw antwoord hier]
+
+Hercodeer deze variabele nu naar een nieuwe variabele van stedelijkheid in twee categorieën. Maak van de vijf originele categorieën de volgende twee categorieën: `"(zeer) sterk stedelijk"` en `"niet-matig stedelijk"`. Bedenk zelf welke van de originele antwoordcategorieën in deze twee categorieën moeten komen.
+
+Noem deze nieuwe variabele `stedelijkheid_2cat`. Je zou inmiddels zelf moeten kunnen uitvogelen hoe dit hercoderen moet. Kijk anders weer naar Practicumopdracht 1 om te zien hoe je een kwalitatieve variabele moet hercoderen.
+
+```{r}
+# hercoderen naar stedelijkheid_2cat
+
+```
+
+Controleer meteen of het hercoderen goed is gegaan door een kruistabel met aantallen (inclusief NAs) aan te maken tussen `stedelijkheid` en `stedelijkheid_2cat`.
+
+```{r}
+# kruistabel aanmaken tussen stedelijkheid en stedelijkheid_2cat
+
+```
+
+### Hypothese opstellen
+
+We verwachten dat er een significant verschil bestaat in de waardering van het uitgaansleven tussen jongeren uit een sterk-stedelijke omgeving en een weinig-stedelijke omgeving ($\mu_1\neq\mu_2$). Formuleer hierbij een passende nulhypothese, inclusief statistische notatie.
+
+> [Jouw antwoord hier]
+
+### Hypothese toetsen
+
+We gaan de nulhypothese nu daadwerkelijk toetsen. We gaan uit van het standaard significantieniveau van 5% ($\alpha=0,05$).
+
+Als voorbeeld kijken we eerst naar de relatie tussen `geslacht` en het aantal dagen dat respondenten op stap zijn geweest in de afgelopen 4 weken (`aant_dagen_uitgaan_4wk`). De nulhypothese is dat er geen verschil bestaat in het gemiddeld aantal dagen dat mannen en vrouwen zijn uitgegaan in de laatste 4 weken ($\mu_1=\mu_2$).
+
+`geslacht` heeft drie categorieën: man, vrouw en anders. Om specifiek mannen en vrouwen te kunnen vergelijken, moeten we een dataframe maken zonder de categorie 'anders'. Deze nieuwe dataset noemen we `data_manvrouw`.
+
+We gebruiken net als eerder de functie `filter()`. Met het stukje code `geslacht =! "anders"` zeggen we tegen R: filter op alle respondenten die niet (`=!`) waarde `"anders"` hebben op de variabele `geslacht`.
+
+```{r}
+# dataframe maken met alleen mannen en vrouwen
+data_manvrouw <- data_uitgaan |>
+  filter(geslacht != "anders")
+```
+
+Je ziet nu rechtsboven in je Environment dat het dataframe `data_manvrouw` is aangemaakt waarin twee observaties minder zitten dan in `data_uitgaan`. De twee respondenten die zich als 'anders' identificeren zijn dus verwijderd uit deze dataset.
+
+Voor een t-toets voor onafhankelijke groepen is de code vrij eenvoudig. We gebruiken net als vorige week de functie `t.test()`. We specificeren als eerste de kwantitatieve variabele waarvoor we de gemiddeldes willen vergelijken: `aant_dagen_uitgaan_4wk`. Vervolgens benoemen we de variabele waarop we de gemiddeldes vergelijken: `geslacht`. Deze verbinden we middels het `~`-teken, waarbij we hier als het ware zeggen: bereken de gemiddeldes (en het verschil hiertussen) van `aant_dagen_uitgaan_4wk` op basis van (`~`) `geslacht`. Daarnaast geven we aan om welke dataset het gaat: `data_manvrouw`.
+
+```{r}
+# t-toets van geslacht en aant_dagen_uitgaan_4wk
+t.test(aant_dagen_uitgaan_4wk ~ geslacht,
+       data = data_manvrouw)
+```
+
+We zien in de output dat het gemiddelde aantal stapdagen onder mannen 6,6 is en 5,8 onder vrouwen. Mannen lijken dus iets vaker te gaan stappen dan vrouwen, het gemiddelde verschil is $6,6-5,8=0,8$ dagen.
+
+#### Interpretatie
+
+We kijken als eerste naar de statistische significantie van het resultaat. Daarvoor vergelijken we overschrijdingskans $p$ met het significantieniveau $\alpha$. De p-waarde bedraagt 0,052, deze is daarmee net groter dan het significantieniveau van 0,05. Omdat hier $p>\alpha$ is, verwerpen we de nulhypothese. We concluderen dus het volgende:
+
+Er blijkt geen sprake te zijn van een significant verschil in het gemiddelde aantal dagen uitgaan in de afgelopen 4 weken tussen mannen en vrouwen ($t_g(326,5)=1,947, p=0,052$). Als de nulhypothese waar was en alle aannames klopten, is dit resultaat of extremer niet waarschijnlijk. Dit onderzoek is geen indicatie dat we de nulhypothese kunnen verwerpen.
+
+Kijken we naar het bhi, dan verandert het beeld wel tot zekere hoogte. Het bhi bedraagt hier $[-0,01; 1,70]$. Dit betekent dat we met 95% betrouwbaarheid kunnen stellen dat het verschil in het gemiddelde aantal dagen uitgaan in de afgelopen 4 weken tussen mannen en vrouwen ergens tussen de -0,01 en 1,70 ligt, gebaseerd op (hypothetische) herhaalde steekproeven en geen additionele relevante kennis.
+
+We zien dus dat de score 0 net binnen dit interval ligt, waardoor we de nulhypothese in principe verwerpen. Op basis van het bhi kunnen we verder stellen dat het verschil in stapdagen tussen mannen en vrouwen ergens tussen de 0 en 1,7 ligt. Er zou dus een klein verschil *kunnen* zijn, maar zelfs het maximum van het bhi (1,7) geeft aan dat dit verschil waarschijnlijk niet heel groot is. Het gaat immers om ongeveer 1,5 dag in een periode van 4 weken (28 dagen). Het bhi is verder redelijk precies c.q. nauwkeurig, je weet immers dat het verschil in stapdagen waarschijnlijk ergens tussen de 0 en 1,7 dagen ligt (ervan uitgaande dat alle assumpties kloppen).
+
+### Zelf aan de slag
+
+Je gaat nu de relatie tussen `stedelijkheid_2cat` en `waardering_uitgaansleven` onderzoeken. Maak eerst een doosdiagram om het verband tussen deze variabelen te visualiseren. Beschrijf daarna de relatie op basis van wat je ziet in de figuur.
+
+(Je kunt de variabele `stedelijkheid_2cat2` in de dataset gebruiken als het eerder niet is gelukt om `stedelijkheid_2cat` aan te maken).
+
+```{r}
+# doosdiagram voor relatie tussen stedelijkheid_2cat en waardering_uitgaansleven
+
+```
+
+> [Jouw antwoord hier]
+
+Voer nu een t-toets uit voor de relatie tussen `stedelijkheid_2cat` en `waardering_uitgaansleven`. Je hoeft geen apart dataframe aan te maken zoals bij het voorbeeld.
+
+```{r}
+# t-toets van stedelijkheid_2cat en waardering_uitgaansleven
+t.test(waardering_uitgaansleven ~ stedelijkheid_2cat,
+       data = data_uitgaan)
+```
+
+Interpreteer de uitkomst m.b.t. statistische significantie en het bhi zoals eerder is gedaan en in quantcrim. Reflecteer ook op de praktische significantie van het resultaat. Kijk daarvoor eventueel naar de beschrijving van de variabele `waardering_uitgaansleven` in het vorige practicum. Geef tenslotte een inhoudelijke reden die dit resultaat kan verklaren.
+
+> [Jouw antwoord hier]
+
+## T-toets voor afhankelijke groepen
+
+In dit deel gaan we een t-toets voor afhankelijke groepen uitvoeren. We gaan het verschil op twee kwantitatieve variabelen toetsen voor één groep, in dit geval de gehele populatie van uitgaande jongeren. Daarvoor vergelijken we de gevoelstemperatuur t.a.v. verschillende drugs met elkaar. Zoals je je wellicht herinnert, zijn dit scores van 0 tot 100 m.b.t. hoe een persoon over een bepaalde drugs denkt, waarbij een hogere score staat voor een positiever gevoel. Voor het voorbeeld kijken we eerst naar het verschil in de gevoelstemperatuur tussen alcohol (`gevoelstemperatuur_alcohol`) en xtc (`gevoelstemperatuur_xtc`). We toetsen weer standaard met een significantieniveau van 5%.
+
+### Hypothese opstellen
+
+We gaan testen of er verschil bestaat in de gevoelstemperatuur t.a.v. alcohol en xtc. Omdat alcohol legaal is, breed geaccepteerd is in de samenleving en door veel uitgaanders wordt genuttigd, kunnen we verwachten dat de gevoelstemperatuur hoger is ten opzichte van xtc, wat een illegale drug is die relatief minder geaccepteerd is. De nulhypothese formuleren we daarom eenzijdig:
+
+H~0~: Onder uitgaande jongeren is de gevoelstemperatuur ten aanzien van alcohol gemiddeld lager of gelijk aan de gevoelstemperatuur ten aanzien van xtc. ($\mu_d\le0$).
+
+### Beschrijvende analyse
+
+Voordat we overgaan op de formele hypothesetoets, kan het nuttig zijn eerst wat beschrijvende statistieken van de twee kwantitatieve variabelen te bekijken. Dit doen we apart voor de variabelen `gevoelstemperatuur_alcohol` en `gevoelstemperatuur_xtc` middels de bekende functie `summary()`. Ook bekijken we de standaarddeviaties via `sd()`. De toevoeging `na.rm = TRUE` zorgt ervoor dat R alleen over de valide waarden de standaarddeviatie berekent (anders krijg je geen output).
+
+```{r}
+# beschrijvende statistieken van gevoelstemperatuur_alcohol
+summary(data_uitgaan$gevoelstemperatuur_alcohol)
+sd(data_uitgaan$gevoelstemperatuur_alcohol, na.rm = TRUE)
+```
+
+```{r}
+# beschrijvende statistieken van gevoelstemperatuur_xtc
+summary(data_uitgaan$gevoelstemperatuur_xtc)
+sd(data_uitgaan$gevoelstemperatuur_xtc, na.rm = TRUE)
+```
+
+Je ziet dat de centrum- en speidingsmaten tussen de twee variabelen behoorlijk verschillen. `gevoelstemperatuur_alcohol` heeft een hoger gemiddelde (69,2) dan `gevoelstemperatuur_xtc` (49,5). De spreiding bij `gevoelstemperatuur_xtc` is wat groter: de standaarddeviatie is 22,4 ten opzichte van 17,9 bij `gevoelstemperatuur_alcohol`. Dit kan erop duiden dat de onderlinge verschillen in hoe men denkt over xtc wat groter zijn dan bij alcohol.
+
+Om verder inzicht te krijgen in hoe mensen verschillen in hun gevoel over deze drugs, kunnen we de verschilscore tussen de variabelen berekenen. De verschilscore is makkelijk te berekenen door ene variabele `gevoelstemperatuur_xtc` van de andere variabele `gevoelstemperatuur_alcohol` af te trekken. Deze verschilscore slaan we op als een nieuwe variabele: `verschil_temp_alcohol_xtc`.
+
+```{r}
+# variabele verschil_temp_alcohol_xtc aanmaken voor verschilscore
+data_uitgaan$verschil_temp_alcohol_xtc <- data_uitgaan$gevoelstemperatuur_alcohol - data_uitgaan$gevoelstemperatuur_xtc
+```
+
+Vervolgens vragen we de beschrijvende statistieken op voor deze nieuwe variabele.
+
+```{r}
+# beschrijvende statistieken van verschil_temp_alcohol_xtc
+summary(data_uitgaan$verschil_temp_alcohol_xtc)
+sd(data_uitgaan$verschil_temp_alcohol_xtc, na.rm = TRUE)
+```
+
+Het gemiddelde verschil is 19,6 punten in gevoelstemperatuur in het voordeel van alcohol. De andere statistieken tonen dat er behoorlijk wat spreiding is in de verschilscore. Zo is het minimum -58 en het maximum 87, en de standaarddeviatie 27,5. Deze resultaten geven al een indicatie dat de meeste respondenten positiever zijn over alcohol dan xtc.
+
+### Xtc en cocaïne
+
+Voer nu zelfstandig de bovenstaande voorbereidende stappen uit voor het toetsen van het verschil tussen `gevoelstemperatuur_xtc` en `gevoelstemperatuur_cocaine`. Omdat het gebruik van cocaïne over het algemeen meer wordt afgekeurd dan het gebruik van xtc, kun je als originele hypothese verwachten dat de gevoelstemperatuur over xtc relatief hoger is dan die van cocaïne. Het gaat om de volgende stappen:
+
+- Het formuleren van de nulhypothese (inclusief statistische notatie).
+
+> [Jouw antwoord hier]
+
+- Het opvragen van de beschrijvende statistieken (inclusief standaarddeviatie) van `gevoelstemperatuur_xtc` en `gevoelstemperatuur_cocaine` en deze vergelijken in een korte beschrijving.
+
+```{r}
+# beschrijvende statistieken van gevoelstemperatuur_xtc
+
+```
+
+```{r}
+# beschrijvende statistieken van gevoelstemperatuur_cocaine
+
+```
+
+> [Jouw antwoord hier]
+
+- Het maken van een variabele met de verschilscore: `verschil_temp_xtc_cocaine`.
+
+```{r}
+# variabele verschil_temp_xtc_cocaine aanmaken voor verschilscore
+
+```
+
+- Het opvragen van de beschrijvende statistieken (inclusief standaarddeviatie) van `verschil_temp_xtc_cocaine` en hier een korte beschrijving van geven.
+
+```{r}
+# beschrijvende statistieken van verschil_temp_xtc_cocaine
+
+```
+
+> [Jouw antwoord hier]
+
+### Hypothese toetsen
+
+Als laatste stap toetsen we of er een significant verschil bestaat en berekenen we tevens het bhi. Dit doen we eerst voor het voorbeeld waarin we het verschil bestuderen tussen `gevoelstemperatuur_alcohol` en `gevoelstemperatuur_xtc`.
+
+De t-toets voor afhankelijke groepen lijkt op de t-toets die we eerder hebben gedaan, al zijn er wat verschillen. We gebruiken wederom `t.test()`, alleen nu moeten we de twee originele variabelen specificeren via `x = ...` en `y = ...`. Dit zijn dus `gevoelstemperatuur_alcohol` en `gevoelstemperatuur_xtc`. Let op dat de eerste variabele die je invoert bij `x = ...` minus de tweede variabele wordt gedaan die invoert bij `y = ...`. Ten slotte geven we in R aan dat het om een t-toets voor afhankelijke groepen gaat (ook wel gepaarde t-test genoemd) via het argument `paired = TRUE`.
+
+```{r}
+# t-toets uitvoeren voor gevoelstemperatuur_alcohol en gevoelstemperatuur_xtc
+t.test(x = data_uitgaan$gevoelstemperatuur_alcohol, 
+       y = data_uitgaan$gevoelstemperatuur_xtc,
+       paired = TRUE)
+```
+
+In lijn met onze beschrijvende analyse zie je dat het gemiddelde verschil 19,6 is. Verder is de p-waarde heel klein: $p=0,000$ . We kunnen dus het volgende concluderen:
+
+Er blijkt sprake te zijn van een positief en significant gemiddeld verschil tussen alcohol en xtc in gevoelstemperatuur ($t_g(324) = 12,866, p = 0,000$). Als de nulhypothese waar was en alle aannames klopten, zou de kans op dit resultaat of extremer kleiner dan 5% zijn (namelijk 0,0%). Dit onderzoek is een indicatie dat we de nulhypothese kunnen verwerpen.
+
+Kijken we verder naar het bhi, dan kunnen we met 95% betrouwbaarheid stellen dat het gemiddelde verschil in gevoelstemperatuur voor alcohol en xtc tussen de 16,6 en 22,6 ligt, gebaseerd op (hypothetische) herhaalde steekproeven en geen additionele relevante kennis over verschillen in gevoelstemperatuur.
+
+Dit lijkt een substantieel verschil, wat we bovendien met aardige precisie kunnen vaststellen. Op een schaal van 1-100 zijn 16,6 tot 22,6 punten verschil best veel, en de afstand binnen het bhi is redelijk ($22,6-16,6=6$) maar tegelijkertijd niet heel groot. We kunnen dus gerust stellen dat jonge uitgaanders gemiddeld substantieel positiever tegenover alcohol staan dan xtc.
+
+Voer nu eenzelfde toets uit voor het verschil tussen `gevoelstemperatuur_xtc` en `gevoelstemperatuur_cocaine`. Geef weer een interpretatie m.b.t. de statistische significantie en het bhi. Reflecteer op de praktische significantie en rapporteer wat je nu algemeen hebt gevonden over het verschil in gevoelstemperatuur tussen alcohol, xtc en cocaïne.
+
+```{r}
+# t-toets uitvoeren voor gevoelstemperatuur_xtc en gevoelstemperatuur_cocaine
+
+```
+
+> [Jouw antwoord hier]
+
+## Opdracht inleveren
+
+Je derde practicumopdracht zit er weer op. Je hebt geoefend met het testen van hypotheses over gemiddelde verschillen in de populatie en het schatten hoe groot deze verschillen zijn.
+
+Laat je opdracht even checken door Gijs of Zoë (als zij tijd hebben), dan weet je meteen of je nog onderdelen kan verbeteren.
+
+Als laatste moet je de opdracht inleveren via Canvas. De deadline hiervoor is **vrijdag 23:59**. Om de opdracht in te leveren, moet je er eerst een html-bestand van maken. Zoek hierboven naar 'Knit' (naast het bol garen icoontje) en klik hierop. R maakt dan een html van je opdracht en slaat deze op in dezelfde map op je computer waar het .Rmd bestand staat.
+
+Check tenslotte goed of jouw html-bestand de juiste R output en antwoorden bevat. Lever het html-bestand vervolgens in op Canvas bij de juiste uploadbox.
+
+Let op: er worden geen .Rmd-bestanden geaccepteerd. Als het niet lukt een html-bestand te maken, zul je hier dus eerst een oplossing voor moeten vinden.
+
+Ciao!
