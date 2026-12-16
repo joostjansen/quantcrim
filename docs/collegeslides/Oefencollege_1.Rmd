@@ -20,7 +20,7 @@ library(plotrix)
 library(rmarkdown)
 ```
 
-Laad in onderstaande codeblok de dataset in zoals je geleerd hebt tijdens de practica. Vergeet niet de dataset te downloaden van quantcrim en deze op je Bureaublad te zetten.
+Laadt in onderstaande codeblok de dataset in zoals je geleerd hebt tijdens de practica. Vergeet niet de dataset te downloaden van quantcrim en deze op je Bureaublad te zetten.
 
 ```{r}
 # data laden
