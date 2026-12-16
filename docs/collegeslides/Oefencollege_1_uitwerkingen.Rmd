@@ -1,0 +1,207 @@
+---
+title: "Oefencollege 1"
+output:
+  pdf_document: default
+  html_document:
+    df_print: paged
+---
+
+```{r setup, include = FALSE}
+library(knitr)
+opts_chunk$set(error = TRUE) # zodat knitten doorgaat in geval van fouten
+```
+
+## Packages en data laden
+
+```{r}
+# laden packages
+library(tidyverse)
+library(modeest)
+library(plotrix)
+library(rmarkdown)
+```
+
+Laadt in onderstaande codeblok de dataset in zoals je geleerd hebt tijdens de practica. Vergeet niet de dataset te downloaden van quantcrim en deze op je Bureaublad te zetten.
+
+```{r}
+# data laden
+data_uitgaan <- read_rds("C:/Users/gijs_/Desktop/data_uitgaan.rds")
+```
+
+## Relaties tussen variabelen beschrijven
+
+### Kwanti vs. kwanti
+
+`leeftijd` vs. `bruto_maandinkomen`
+
+```{r}
+# beschrijvende statistieken van leeftijd
+summary(data_uitgaan$leeftijd)
+```
+
+```{r}
+# beschrijvende statistieken van leeftijd
+summary(data_uitgaan$bruto_maandinkomen)
+```
+
+```{r}
+# spreidingsdiagram van relatie tussen leeftijd en bruto_maandinkomen 
+ggplot(data_uitgaan, 
+       aes(x = leeftijd, y = bruto_maandinkomen)) +
+  geom_point(position = "jitter") + 
+  theme_bw() +
+  xlab("Leeftijd") +
+  ylab("Bruto maandinkomen (in euro's)") +
+  ggtitle("Spreidingsdiagram van relatie tussen leeftijd en bruto maandinkomen") +
+  stat_smooth(method = loess, se = FALSE)
+```
+
+### Kwali vs. kwali
+
+`bezoek_dance_4wk` vs. `makkelijk_aan_drugs_komen`
+
+```{r}
+# tabel met aantallen voor makkelijk_aan_drugs_komen
+table(data_uitgaan$makkelijk_aan_drugs_komen, useNA = "always")
+```
+
+```{r}
+# hercoderen naar makkelijk_aan_drugs_komen_her
+data_uitgaan$makkelijk_aan_drugs_komen_her <- 
+  recode_values(data_uitgaan$makkelijk_aan_drugs_komen,
+                "helemaal mee oneens"     ~ "niet-redelijk mee eens",
+                "mee oneens"              ~ "niet-redelijk mee eens",
+                "niet mee eens of oneens" ~ "niet-redelijk mee eens",
+                "mee eens"                ~ "niet-redelijk mee eens",
+                "helemaal mee eens"       ~ "sterk mee eens",
+                "weet niet"               ~  NA,
+                NA                        ~  NA)
+```
+
+```{r}
+# kruistabel tussen makkelijk_aan_drugs_komen en makkelijk_aan_drugs_komen_her
+table(data_uitgaan$makkelijk_aan_drugs_komen, data_uitgaan$makkelijk_aan_drugs_komen_her, 
+      useNA = "always")
+```
+
+```{r}
+# kruistabel met aantallen tussen makkelijk_aan_drugs_komen_her en bezoek_dance_4wk
+table(data_uitgaan$makkelijk_aan_drugs_komen_her,
+      data_uitgaan$bezoek_dance_4wk,
+      useNA = "always")
+```
+
+```{r}
+# kruistabel met proporties tussen makkelijk_aan_drugs_komen_her en bezoek_dance_4wk
+table(data_uitgaan$makkelijk_aan_drugs_komen_her,
+      data_uitgaan$bezoek_dance_4wk) |>  prop.table(2)
+```
+
+```{r}
+# dataframe maken voor makkelijk_aan_drugs_komen_her en bezoek_dance_4wk
+drugs_komen_bezoek_dance <- data_uitgaan |>
+  group_by(bezoek_dance_4wk, makkelijk_aan_drugs_komen_her) |>
+  filter(!is.na(bezoek_dance_4wk) & !is.na(makkelijk_aan_drugs_komen_her)) |> 
+  summarise(aantal = n()) |>
+  mutate(proportie = aantal/sum(aantal))
+
+View(drugs_komen_bezoek_dance)
+```
+
+```{r}
+# staafdiagram van relatie makkelijk_aan_drugs_komen_her en bezoek_dance_4wk 
+ggplot(drugs_komen_bezoek_dance, 
+       aes(x = bezoek_dance_4wk, y = proportie, 
+           fill = makkelijk_aan_drugs_komen_her)) +
+  geom_col() + 
+  theme_bw() +
+  ylab("Proportie") +
+  xlab("Bezoek dance event laatste 4 weken") +
+  ggtitle("Staafdiagram van relatie tussen gemakkelijk \n aan drugs komen en bezoek dance event") +
+  labs(fill = "Makkelijk aan drugs komen") 
+```
+
+## Populatieparameters schatten
+
+### Proportie
+
+`bezoek_dance_4wk`
+
+```{r}
+# functie schrijven voor berekenen 95%-bhi proportie 
+prop_bhi_95 <- function(p, n) {
+  p + c(-1, 1) * 1.96 * sqrt(p * (1 - p) / n)
+}
+```
+
+```{r}
+# tabel met proporties van bezoek_dance_4wk
+table(data_uitgaan$bezoek_dance_4wk) |> prop.table()
+```
+
+```{r}
+# checken aantal valide observaties bezoek_dance_4wk
+valid.n(data_uitgaan$bezoek_dance_4wk)
+```
+
+```{r}
+# 95%-bhi berekenen voor bezoek_dance_4wk
+prop_bhi_95(p = 0.318, n = 340)
+```
+
+### Gemiddeldes
+
+`glazen_alcohol_uitgaansdag`
+
+```{r}
+# 95%-bhi berekenen voor glazen_alcohol_uitgaansdag en opslaan in object
+resultaat <- t.test(data_uitgaan$glazen_alcohol_uitgaansdag)
+```
+
+```{r}
+# bhi extraheren uit object
+bhi_glazen_alcohol <- resultaat$conf.int
+```
+
+```{r}
+# printen bhi
+print(bhi_glazen_alcohol)
+```
+
+#### Mannen vs. vrouwen
+
+`geslacht`
+
+```{r}
+# dataframe aanmaken met alleen mannen
+data_man <- data_uitgaan |>
+  filter(geslacht == "man")
+```
+
+```{r}
+# 95%-bhi berekenen voor glazen_alcohol_uitgaansdag mannen en opslaan in object
+resultaat_man <- t.test(data_man$glazen_alcohol_uitgaansdag)
+
+# bhi extraheren uit object
+bhi_glazen_alcohol_man <- resultaat_man$conf.int
+
+# printen bhi
+print(bhi_glazen_alcohol_man)
+```
+
+```{r}
+# dataframe aanmaken met alleen vrouwen
+data_vrouw <- data_uitgaan |>
+  filter(geslacht == "vrouw")
+```
+
+```{r}
+# 95%-bhi berekenen voor glazen_alcohol_uitgaansdag vrouwen en opslaan in object
+resultaat_vrouw <- t.test(data_vrouw$glazen_alcohol_uitgaansdag)
+
+# bhi extraheren uit object
+bhi_glazen_alcohol_vrouw <- resultaat_vrouw$conf.int
+
+# printen bhi
+print(bhi_glazen_alcohol_vrouw)
+```

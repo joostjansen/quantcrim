@@ -3,8 +3,10 @@ title: "Collegeslides"
 format: html
 resources:
   - collegeslides/Oefencollege_1.Rmd
+  - collegeslides/Oefencollege_1_uitwerkingen.Rmd
 ---
 
 ## Oefencollege 1
 
 Download: [Oefencollege 1](collegeslides/Oefencollege_1.Rmd){download="Oefencollege_1.Rmd"}
+Download: [Oefencollege 1 uitwerkingen](collegeslides/Oefencollege_1_uitwerkingen.Rmd){download="Oefencollege_1_uitwerkingen.Rmd"}
