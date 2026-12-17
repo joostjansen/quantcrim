@@ -154,7 +154,7 @@ We zien dus dat de score 0 net binnen dit interval ligt, waardoor we de nulhypot
 
 ### Zelf aan de slag
 
-Je gaat nu de relatie tussen `stedelijkheid_2cat` en `waardering_uitgaansleven` onderzoeken. Maak eerst een doosdiagram om het verband tussen deze variabelen te visualiseren. Beschrijf daarna de relatie op basis van wat je ziet in de figuur.
+Je gaat nu de relatie tussen `stedelijkheid_2cat` en `waardering_uitgaansleven` onderzoeken. Maak eerst een doosdiagram om het verband tussen deze variabelen te visualiseren. Beschrijf daarna de relatie op basis van wat je ziet in de figuur. Besteed daarbij aandacht aan zowel het centrum als de spreiding.
 
 (Je kunt de variabele `stedelijkheid_2cat2` in de dataset gebruiken als het eerder niet is gelukt om `stedelijkheid_2cat` aan te maken).
 
